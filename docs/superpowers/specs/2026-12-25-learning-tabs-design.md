@@ -20,6 +20,16 @@ accent is not native: practice must encourage, not fail them.
 - Speaking: listen (normal/slow), record, play back own voice, recognised words
   highlighted. Free speaking turns speech into text in the Writing box.
 
+## Guided path (added on request)
+Ten steps, one per text: read, grammar (where a lesson fits), write, speak. Tasks tick
+themselves off, can be ticked by hand, and are never locked.
+
+## Record and checkpoints (added on request)
+Save keeps a checkpoint (30 newest) and downloads a JSON record: summary, path, state,
+checkpoints, activity log (3000 newest). Loading a file or going back first saves the
+current progress as a checkpoint. Loaded files are validated, and can't turn on speech
+recognition. No audio is stored.
+
 ## Accent tolerance (user requirement)
 - Results per word: "got it", "close", "try again". Close counts towards the score.
 - Matching ignores case and punctuation, and forgives vowel/consonant length, a/ä, o/ö,

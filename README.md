@@ -2,6 +2,9 @@
 
 A static site with no accounts and no running costs:
 
+- **Path:** ten guided steps, each with reading, grammar, writing and speaking tasks that tick themselves off.
+- **Save:** keeps a checkpoint and downloads a detailed JSON record (answers, texts, lookups, speaking results, no audio).
+  Go back to a checkpoint or load a file at the bottom of the Path tab.
 - **Reader:** point at a word to hear it, click it for its meaning, play sentences in Finnish and English.
 - **Dictionary:** Finnish to English, live from Wiktionary (CC BY-SA 4.0).
 - **Grammar:** eight short lessons with exercises (`site/js/lessons.js`).

@@ -17,7 +17,8 @@
   // ---------------------------------------------------------------- settings
   const store = {
     get(k, d) { try { const v = localStorage.getItem("lukija." + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
-    set(k, v) { try { localStorage.setItem("lukija." + k, JSON.stringify(v)); } catch { /* storage blocked */ } },
+    set(k, v) { try { localStorage.setItem("lukija." + k, JSON.stringify(v)); return true; } catch { return false; /* blocked or full */ } },
+    remove(k) { try { localStorage.removeItem("lukija." + k); } catch { /* storage blocked */ } },
   };
   const state = {
     idx: Math.min(store.get("idx", 0), DATA.paragraphs.length - 1),
@@ -122,7 +123,7 @@
       await playSentence(i, run);
       if (i < n - 1) await pause(700);
     }
-    if (run === state.run) stopAll();
+    if (run === state.run) { stopAll(); const { id } = DATA.paragraphs[state.idx]; globalThis.Lukija.note?.("read", id); globalThis.Lukija.log?.("read", { text: id, mode: state.mode }); }
   }
 
   // Word clips: hovering only plays when nothing else is playing, so a stray
@@ -228,6 +229,10 @@
 
   // Shared with the other tabs (site/js/*.js).
   Object.assign(globalThis.Lukija, { DATA, store, say, stopAll, SLOW });
+  globalThis.Lukija.views = { reader: { show([id]) {
+    const i = DATA.paragraphs.findIndex((p) => p.id === id);
+    if (i >= 0 && i !== state.idx) { state.idx = i; render(); }
+  } } };
 
   // ---------------------------------------------------------------- start
   els.picker.replaceChildren(...DATA.paragraphs.map((p, i) => {

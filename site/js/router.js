@@ -1,7 +1,7 @@
 // Shows the tab named in the address, e.g. #dictionary/kauppa.
 (() => {
   "use strict";
-  const L = globalThis.Lukija, names = ["reader", "dictionary", "grammar", "writing", "speaking"];
+  const L = globalThis.Lukija, names = ["path", "reader", "dictionary", "grammar", "writing", "speaking"];
   const node = (n) => document.getElementById(n === "reader" ? "reader" : "view-" + n);
   let current = "reader";
   function decode(s) { try { return decodeURIComponent(s); } catch { return s; } }

@@ -123,12 +123,18 @@
 
     function results(r) {
       last = r;
+      if (r.clip) L.note("spoken", s.key);
       const nodes = [];
       if (r.error) nodes.push(el("p", { class: "notice" }, r.error));
       if (r.clip) nodes.push(el("div", { class: "row" }, el("button", { class: "ghost", onclick: () => { mine.pause(); L.sayFinnish(s.fi); } }, "▶ Example"), el("button", { class: "ghost", onclick: () => playMine(r.clip) }, "▶ My voice")));
       if (r.alternatives?.length) {
         const a = L.bestAttempt(s.fi, r.alternatives, L.store.get("strict", "relaxed"));
         const low = L.confidenceLabel(a.confidence).level === "low";
+        if (!r.logged) {
+          r.logged = true;
+          L.log("speaking", { sentence: s.key, expected: s.fi, heard: a.transcript, confidence: a.confidence || null, confidenceLabel: L.confidenceLabel(a.confidence).level,
+            matching: L.store.get("strict", "relaxed"), good: a.good, total: a.total, words: a.words });
+        }
         r.fine ||= new Set();
         const good = a.words.filter((w, i) => r.fine.has(i) || w.status === "got" || (w.status === "close" && L.store.get("strict", "relaxed") !== "strict")).length;
         nodes.push(el("h2", {}, good === a.total ? "Hienoa! Understood." : `${good} of ${a.total} words understood `), el("p", {}, badge(a.confidence)));
@@ -137,9 +143,10 @@
           const status = r.fine.has(i) ? "got" : w.status;
           return el("li", { class: status }, el("button", { class: "word", lang: "fi", title: "Hear this word", onclick: () => { mine.pause(); L.sayFinnish(w.word); } }, w.word),
             el("span", {}, r.fine.has(i) ? "Counted" : status === "got" ? "Got it" : status === "close" ? `Close, heard “${w.heard}”` : (low ? "Not sure" : "Try again") + (w.heard ? `, heard “${w.heard}”` : "")),
-            status !== "got" && el("button", { class: "ghost small", onclick: () => { r.fine.add(i); results(r); } }, "I said it right"));
+            status !== "got" && el("button", { class: "ghost small", onclick: () => { r.fine.add(i); L.log("speaking-override", { sentence: s.key, word: w.word, heard: w.heard }); results(r); } }, "I said it right"));
         })), el("p", { class: "muted" }, "Heard: ", el("span", { lang: "fi" }, a.transcript)));
-      } else if (r.clip && !r.error) nodes.push(el("p", { class: "muted" }, consent() === "yes" ? "No words were recognised. Compare the two recordings, or try again." : "Play both and compare. Listen for long sounds such as aa and pp."));
+      } else if (r.clip && !r.logged) { r.logged = true; L.log("recording", { sentence: s.key, expected: s.fi }); }
+      if (r.clip && !r.error && !r.alternatives?.length) nodes.push(el("p", { class: "muted" }, consent() === "yes" ? "No words were recognised. Compare the two recordings, or try again." : "Play both and compare. Listen for long sounds such as aa and pp."));
       out.replaceChildren(...nodes);
     }
     view.replaceChildren(el("h1", { class: "title" }, "Speaking"), tabs(false),
@@ -159,6 +166,7 @@
     view.replaceChildren(el("h1", { class: "title" }, "Speaking"), tabs(true), el("p", { class: "prompt" }, prompt),
       el("div", { class: "row" }, recordButton(out, { long: true, redraw: free, done: (r) => {
         const t = r.alternatives?.[0];
+        if (t) L.log("free-speaking", { prompt, heard: t.transcript, confidence: t.confidence || null, confidenceLabel: L.confidenceLabel(t.confidence).level });
         out.replaceChildren(...[r.error && el("p", { class: "notice" }, r.error),
           r.clip && el("button", { class: "ghost", onclick: () => playMine(r.clip) }, "▶ My voice"),
           t && el("div", {}, el("p", { class: "marked", lang: "fi" }, t.transcript), el("p", {}, badge(t.confidence)),

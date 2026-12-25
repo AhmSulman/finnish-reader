@@ -4,19 +4,21 @@
   const L = globalThis.Lukija, { el } = L;
   const view = document.getElementById("view-writing");
   const PROMPTS = ["Describe your morning.", "What did you buy at the shop?", "Tell about a friend. Where do they live?", "What is the weather like today?",
-    "What do you like to eat?", "Describe your home.", "What do you do in the evening?", "Why are you learning Finnish?"];
+    "How do you get to work or school?",
+    "What do you like to eat?", "What do you like to read or watch?", "What do you do at the weekend?", "Why are you learning Finnish?", "What do you do in the evening?"];
   L.PROMPTS = PROMPTS;
   let n = L.store.get("prompt", 0) % PROMPTS.length;
   const prompt = el("p", { class: "prompt" }, PROMPTS[n]);
   const box = el("textarea", { id: "draft", rows: "8", lang: "fi", spellcheck: "false", placeholder: "Kirjoita tähän…", "aria-label": "Your Finnish text" });
   const button = el("button", { class: "primary", onclick: check }, "Check");
   const out = el("div", { "aria-live": "polite" });
+  function setPrompt(i) { n = i; prompt.textContent = PROMPTS[n]; L.store.set("prompt", n); }
   box.value = L.store.get("draft", "");
   box.oninput = () => { L.store.set("draft", box.value); out.replaceChildren(); };
   const insert = (c) => { box.focus(); box.setRangeText(c, box.selectionStart, box.selectionEnd, "end"); box.oninput(); };
 
   view.append(el("h1", { class: "title" }, "Writing"), el("p", { class: "title-en" }, "Write in Finnish and check it"),
-    el("div", { class: "row" }, prompt, el("button", { class: "ghost", onclick: () => { n = (n + 1) % PROMPTS.length; prompt.textContent = PROMPTS[n]; L.store.set("prompt", n); } }, "Another prompt")),
+    el("div", { class: "row" }, prompt, el("button", { class: "ghost", onclick: () => setPrompt((n + 1) % PROMPTS.length) }, "Another prompt")),
     box, el("div", { class: "row" }, button, ["ä", "ö"].map((c) => el("button", { class: "ghost", "aria-label": "Insert " + c, onclick: () => insert(c) }, c)),
       el("a", { class: "ghost", href: "#speaking/free" }, "🎤 Speak it")), out,
     el("p", { class: "hint" }, "Your text stays on this computer. The check finds spelling mistakes and some grammar mistakes. It can't tell whether a sentence sounds natural, so a clean result doesn't always mean perfect Finnish."));
@@ -30,7 +32,11 @@
     try { r = L.checkWriting(text, await L.getVoikko()); }
     catch (e) { out.replaceChildren(el("p", { class: "notice" }, "The checker couldn't start. " + e.message)); return; }
     finally { button.disabled = false; }
-    if (box.value === text) render(text, r);
+    if (box.value !== text) return;
+    if (L.countsAsWriting(r.words)) L.note("written", n);
+    L.log("writing", { prompt: PROMPTS[n], text, words: r.words, correctWords: r.correct,
+      issues: r.issues.map((x) => ({ text: text.slice(x.start, x.end), message: x.message, suggestions: x.suggestions, likely: x.sure })) });
+    render(text, r);
   }
 
   function render(text, r) {
@@ -53,5 +59,5 @@
   }
 
   L.addToDraft = (t) => { box.value = (box.value.trimEnd() + "\n" + t).trim(); box.oninput(); };
-  L.views = { ...L.views, writing: { show() { box.focus(); } } };
+  L.views = { ...L.views, writing: { show([i]) { if (PROMPTS[i]) setPrompt(Number(i)); box.focus(); } } };
 })();

@@ -5,12 +5,15 @@ import { readFileSync } from "node:fs";
 import { Voikko } from "../site/vendor/voikko/dist/index.js";
 import "../site/js/logic.js";
 import "../site/js/lessons.js";
+import "../site/js/path.js";
+import "../site/js/record.js";
 
 const L = globalThis.Lukija;
+// Start Voikko before defining window, or it thinks it is in a browser and uses a CDN.
+const voikko = await Voikko.init("fi", { dictionaryPath: new URL("../site/vendor/voikko/dict/", import.meta.url).pathname.replace(/^\/([A-Z]:)/i, "$1") });
 globalThis.window = globalThis;
 (0, eval)(readFileSync(new URL("../site/data.js", import.meta.url), "utf8"));
 const SENTENCES = globalThis.READER_DATA.paragraphs.flatMap((p) => p.sentences.map((s) => s.fi));
-const voikko = await Voikko.init("fi", { dictionaryPath: new URL("../site/vendor/voikko/dict/", import.meta.url).pathname.replace(/^\/([A-Z]:)/i, "$1") });
 const statuses = (r) => r.words.map((w) => w.status).join(" ");
 const flagged = (t) => L.checkWriting(t, voikko).issues.map((i) => t.slice(i.start, i.end));
 
@@ -46,6 +49,9 @@ test("wiktionary html becomes plain text and base forms are found", () => {
   const j = { fi: [{ partOfSpeech: "Noun", definitions: [{ definition: '<span class="form-of-definition">illative singular of <i><a title="kauppa">kauppa</a></i></span>' }, { definition: "" }] }] };
   assert.deepEqual(L.parseDefinitions(j), [{ pos: "Noun", defs: ["illative singular of kauppa"], base: "kauppa" }]);
   assert.equal(L.parseDefinitions({ fi: [{ definitions: [{ definition: "act of buying" }] }] })[0].base, null);
+  const of = (t) => ({ definition: `<span class="form-of-definition">${t}</span>` });
+  assert.equal(L.parseDefinitions({ fi: [{ definitions: [{ definition: "dog" }, of("ellipsis of koiranuinti")] }] })[0].base, null);
+  assert.equal(L.parseDefinitions({ fi: [{ definitions: [of("ellipsis of koiranuinti")] }] })[0].base, null);
   assert.deepEqual(L.parseDefinitions({ en: [] }), []);
 });
 test("writing check finds learner mistakes", () => {
@@ -63,6 +69,41 @@ test("correct Finnish is not flagged", () => {
     "Menetkö sinä kotiin?", "En tiedä.", "Älä mene sinne!", "Ei se mitään."]) {
     assert.deepEqual(flagged(s), [], s);
   }
+});
+test("path covers every text and lesson once, and finds the next task", () => {
+  assert.deepEqual(L.STEPS.map((s) => s.text), globalThis.READER_DATA.paragraphs.map((p) => p.id));
+  assert.deepEqual(L.STEPS.map((s) => s.lesson).filter(Boolean).sort(), L.LESSONS.map((l) => l.id).sort());
+  assert.deepEqual(L.pathProgress({}), { done: 0, total: 38, next: { id: "read", done: false, key: "p01/read", step: 0 } });
+  const saved = { read: { p01: true }, lessons: { present: true }, written: { 0: true }, spoken: { "p01/0": true, "p01/1": true } };
+  assert.equal(L.pathProgress(saved).next.key, "p02/read");
+  assert.equal(L.pathProgress({ ...saved, spoken: { "p01/0": true, "p02/0": true } }).next.key, "p01/speak");
+  assert.equal(L.pathProgress({ ...saved, ticks: { "p01/read": false } }).next.key, "p01/read");
+});
+const LOG = [
+  { at: "2026-12-24T10:00:00.000Z", type: "exercise", correct: true }, { at: "2026-12-24T10:01:00.000Z", type: "exercise", correct: false },
+  { at: "2026-12-26T10:00:00.000Z", type: "speaking", good: 2, total: 4, confidence: 0.8 }, { at: "2026-12-26T10:01:00.000Z", type: "speaking", good: 4, total: 4, confidence: null },
+];
+test("record summary counts activity and ignores missing confidence", () => {
+  const s = L.summarize(LOG);
+  assert.deepEqual([s.daysActive, s.exerciseCorrectPercent, s.wordsUnderstoodPercent, s.averageConfidencePercent], [2, 50, 75, 80]);
+  assert.equal(L.summarize([]).exerciseCorrectPercent, null);
+});
+test("a saved record loads back unchanged", () => {
+  const state = { read: { p01: true }, draft: "Hyvää yötä", mode: "fi", idx: 2 };
+  const checkpoints = [{ at: "2026-12-24T10:00:00.000Z", name: "Before", state: {} }];
+  const r = L.makeRecord({ state, checkpoints, log: LOG, at: "2026-12-26T11:00:00.000Z" });
+  assert.equal(r.path.steps[0].tasks.read, true);
+  assert.deepEqual(L.readRecord(JSON.stringify(r)), { state, checkpoints, log: LOG });
+});
+test("bad files are refused and unknown or wrong values dropped", () => {
+  assert.throws(() => L.readRecord("nope"), /valid JSON/);
+  assert.throws(() => L.readRecord('{"app":"other"}'), /Lukija record/);
+  assert.throws(() => L.readRecord('{"app":"lukija","version":9,"state":{}}'), /version/);
+  const r = L.readRecord('{"app":"lukija","version":1,"state":{"recognise":"yes","idx":-4,"mode":"x","draft":"ok","read":[1]},"activity":[1,{"at":"x","type":"read"}],"checkpoints":[null]}');
+  assert.deepEqual(r, { state: { draft: "ok" }, checkpoints: [], log: [] });
+});
+test("merging logs keeps order and drops repeats", () => {
+  assert.deepEqual(L.mergeByTime(LOG.slice(2), LOG, 3), LOG.slice(1));
 });
 test("empty text is safe", () => assert.deepEqual(L.checkWriting("", voikko), { issues: [], words: 0, correct: 0 }));
 test("lessons are complete, spelled right, and answers are among the options", () => {

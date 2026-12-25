@@ -38,6 +38,7 @@
     let r;
     try { r = await L.lookup(w); } catch (e) { if (mine === turn) out.replaceChildren(offline(e)); return; }
     if (mine !== turn) return;
+    L.log("lookup", { word: w, from: "dictionary", base: r.base, found: !!(r.entries.length || r.base) });
     const nodes = [];
     if (r.entries.length) nodes.push(el("h2", { lang: "fi" }, r.word, " ", sayButton(r.word)), ...entryNodes(r.entries));
     if (r.base) nodes.push(el("h2", {}, r.entries.length ? "Base form: " : `“${w}” is a form of `, el("span", { lang: "fi" }, r.base), " ", sayButton(r.base)), ...entryNodes(r.baseEntries));
@@ -63,11 +64,12 @@
     let r;
     try { r = await L.lookup(w); } catch (e) { if (mine === cardTurn) fill(offline(e)); return; }
     if (mine !== cardTurn) return;
+    L.log("lookup", { word: w, from: "reader", base: r.base, found: !!(r.entries.length || r.base) });
     const lines = [];
     const form = r.entries.find((e) => e.base);
     if (form) lines.push(el("p", { class: "muted" }, form.defs[0]));
     else if (r.base) lines.push(el("p", { class: "muted" }, "form of " + r.base));
-    for (const e of (r.base ? r.baseEntries : r.entries).slice(0, 2)) lines.push(el("p", {}, el("em", {}, e.pos + ": "), e.defs.slice(0, 2).join("; ")));
+    for (const e of [...r.entries.filter((x) => !x.base), ...r.baseEntries].slice(0, 3)) lines.push(el("p", {}, el("em", {}, e.pos + ": "), e.defs.slice(0, 2).join("; ")));
     if (!lines.length) lines.push(el("p", {}, "No entry found."));
     fill(...lines, el("a", { href: "#dictionary/" + encodeURIComponent(w) }, "More in the dictionary"));
   };

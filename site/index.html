@@ -11,6 +11,7 @@
 <header class="bar">
   <div class="brand">Lukija <span class="sub">Finnish reader</span></div>
   <nav class="tabs" aria-label="Main menu">
+    <a href="#path" data-tab="path">Path</a>
     <a href="#reader" data-tab="reader">Reader</a>
     <a href="#dictionary" data-tab="dictionary">Dictionary</a>
     <a href="#grammar" data-tab="grammar">Grammar</a>
@@ -22,6 +23,7 @@
     <select id="picker" aria-label="Choose a paragraph"></select>
     <button id="next" class="icon" aria-label="Next paragraph" title="Next (→)">›</button>
   </nav>
+  <button id="save" class="ghost" title="Save a checkpoint and download your record as JSON">Save</button>
 </header>
 
 <main id="reader" class="reader">
@@ -44,11 +46,13 @@
   <p id="notice" class="notice" hidden></p>
 </main>
 
+<main id="view-path" class="reader" hidden></main>
 <main id="view-dictionary" class="reader" hidden></main>
 <main id="view-grammar" class="reader" hidden></main>
 <main id="view-writing" class="reader" hidden></main>
 <main id="view-speaking" class="reader" hidden></main>
 
+<div id="toast" class="toast" role="status" hidden></div>
 <aside id="word-card" class="word-card" aria-live="polite" hidden></aside>
 
 <footer class="foot">
@@ -65,6 +69,8 @@
 <script src="js/grammar.js"></script>
 <script src="js/writing.js"></script>
 <script src="js/speaking.js"></script>
+<script src="js/path.js"></script>
+<script src="js/record.js"></script>
 <script src="js/router.js"></script>
 </body>
 </html>

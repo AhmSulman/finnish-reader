@@ -13,10 +13,11 @@
         done[l.id] ? el("span", { class: "tag ok" }, "Done") : ""))));
   }
 
-  function exercise(x, solved) {
+  function exercise(x, lessonId, solved) {
     const msg = el("p", { class: "feedback", "aria-live": "polite" });
     const check = (value, button) => {
       const ok = same(value, x.answer);
+      L.log("exercise", { lesson: lessonId, question: x.q, answer: value.trim(), expected: x.answer, correct: ok });
       msg.className = "feedback " + (ok ? "ok" : "retry");
       msg.textContent = (ok ? "Correct. " : "Not quite, try again. ") + x.why;
       button?.classList.add(ok ? "ok" : "retry");
@@ -45,7 +46,7 @@
       el("ul", { class: "examples" }, l.examples.map((fi) => el("li", {}, el("button", { class: "say", "aria-label": "Play: " + fi, onclick: () => L.sayFinnish(fi) }, "▶"),
         el("div", {}, el("div", { class: "fi", lang: "fi" }, fi), el("div", { class: "en" }, english(fi) || ""))))),
       el("h2", {}, "Try it"),
-      el("ol", { class: "exercises" }, l.exercises.map((x) => exercise(x, () => {
+      el("ol", { class: "exercises" }, l.exercises.map((x) => exercise(x, l.id, () => {
         left.delete(x);
         if (!left.size) { finish.hidden = false; L.store.set("lessons", { ...L.store.get("lessons", {}), [l.id]: true }); }
       }))), finish);

@@ -26,8 +26,10 @@
         const text = stripHtml(d.definition);
         if (!text) continue;
         defs.push(text);
+        // Only the first sense decides: "koira" is a word itself, though a later sense is "ellipsis of koiranuinti".
+        if (defs.length > 1 || /^(ellipsis|abbreviation|initialism|synonym|clipping) of/i.test(text)) continue;
         const m = /form-of/.test(d.definition) && text.match(/\bof ([\p{L}'’-]+)(?=$|[\s:;,.(])/u);
-        if (m && !base) base = m[1];
+        if (m) base = m[1];
       }
       return { pos: e.partOfSpeech || "", defs, base };
     }).filter((e) => e.defs.length);
