@@ -74,10 +74,16 @@ Tatoeba pairs use the same format plus a `tatoeba:` line with the sentence ids a
 (see the comment at the top of the YAML). Tatoeba text is CC BY 2.0 FR, so the build collects
 those into a credits line on the page. Don't use Tatoeba's audio; its licence varies per speaker.
 
-## Deploying to Vercel (when you're ready)
+## Deploying
 
-Push this folder to GitHub, import it in Vercel, set **Root Directory** to `site`
-and leave the build command empty. The Finnish clips in `site/audio/fi/` ship with the site.
+Live at https://finnish-reader.vercel.app. To publish changes, sign in once with `npx vercel login`, then:
+
+```powershell
+cd site
+npx vercel deploy --prod
+```
+
+`site/.vercelignore` keeps the English clips out (see Licences). The Finnish clips ship with the site.
 
 ## Tests
 
