@@ -1,0 +1,160 @@
+# Finnish reader content.
+#
+# Each paragraph is a list of sentence pairs: one Finnish line and its English line.
+# Keep them paired one to one, because the reader plays and toggles them by index.
+#
+# The 10 paragraphs below are starter texts written for this app (source: own).
+# They are placeholders: replace or extend them with your own writing.
+#
+# Tatoeba pairs fit the same format. Tatoeba text is CC BY 2.0 FR, so give each
+# such sentence its Tatoeba ids and author; build.py turns them into a credits list
+# that the page shows. Example:
+#
+# - id: t001
+#   title: {fi: Kahvilassa, en: At the cafe}
+#   level: 1
+#   source: tatoeba
+#   sentences:
+#     - fi: "..."
+#       en: "..."
+#       tatoeba: {fi_id: 123456, en_id: 654321, fi_author: someuser, en_author: otheruser}
+
+- id: p01
+  title: {fi: Aamu, en: Morning}
+  level: 1
+  source: own
+  sentences:
+    - fi: Herään kello seitsemän.
+      en: I wake up at seven o'clock.
+    - fi: Keitän ensin kahvia.
+      en: First I make coffee.
+    - fi: Ikkunan takana sataa lunta.
+      en: Outside the window, it is snowing.
+    - fi: Juon kahvin hitaasti ja katson ulos.
+      en: I drink the coffee slowly and look outside.
+
+- id: p02
+  title: {fi: Kaupassa, en: At the shop}
+  level: 1
+  source: own
+  sentences:
+    - fi: Menen kauppaan iltapäivällä.
+      en: I go to the shop in the afternoon.
+    - fi: Ostan leipää, maitoa ja omenoita.
+      en: I buy bread, milk and apples.
+    - fi: Kassalla on pitkä jono.
+      en: There is a long queue at the checkout.
+    - fi: Maksan kortilla ja kävelen kotiin.
+      en: I pay by card and walk home.
+
+- id: p03
+  title: {fi: Ystävä, en: A friend}
+  level: 1
+  source: own
+  sentences:
+    - fi: Minulla on ystävä, jonka nimi on Aino.
+      en: I have a friend whose name is Aino.
+    - fi: Hän asuu Turussa ja opiskelee musiikkia.
+      en: She lives in Turku and studies music.
+    - fi: Me tapaamme usein kahvilassa.
+      en: We often meet at a café.
+    - fi: Aino soittaa kitaraa paremmin kuin minä.
+      en: Aino plays the guitar better than I do.
+
+- id: p04
+  title: {fi: Talvipäivä, en: A winter day}
+  level: 1
+  source: own
+  sentences:
+    - fi: Tänään on kylmä päivä.
+      en: Today is a cold day.
+    - fi: Lämpötila on miinus kymmenen astetta.
+      en: The temperature is minus ten degrees.
+    - fi: Puen päälleni paksun takin ja pipon.
+      en: I put on a thick coat and a beanie.
+    - fi: Talvella aurinko laskee jo kello kolme.
+      en: In winter the sun already sets at three o'clock.
+
+- id: p05
+  title: {fi: Bussilla, en: By bus}
+  level: 1
+  source: own
+  sentences:
+    - fi: Odotan bussia pysäkillä.
+      en: I wait for the bus at the stop.
+    - fi: Bussi on viisi minuuttia myöhässä.
+      en: The bus is five minutes late.
+    - fi: Istun ikkunan viereen ja kuuntelen musiikkia.
+      en: I sit down by the window and listen to music.
+    - fi: Kaupunki näyttää kauniilta pimeässä.
+      en: The city looks beautiful in the dark.
+
+- id: p06
+  title: {fi: Keitto, en: Soup}
+  level: 1
+  source: own
+  sentences:
+    - fi: Teen illalla keittoa.
+      en: In the evening I make soup.
+    - fi: Pilkon perunat, porkkanat ja sipulin.
+      en: I chop the potatoes, the carrots and the onion.
+    - fi: Keitto kiehuu hiljaa liedellä.
+      en: The soup bubbles quietly on the stove.
+    - fi: Syön sen leivän kanssa.
+      en: I eat it with bread.
+
+- id: p07
+  title: {fi: Kirjasto, en: The library}
+  level: 1
+  source: own
+  sentences:
+    - fi: Kirjasto on lähellä kotiani.
+      en: The library is near my home.
+    - fi: Lainaan sieltä kirjoja ja elokuvia.
+      en: I borrow books and films from there.
+    - fi: Suomessa kirjastot ovat ilmaisia.
+      en: In Finland, libraries are free.
+    - fi: Luen joka ilta vähän ennen nukkumaanmenoa.
+      en: Every evening I read a little before bed.
+
+- id: p08
+  title: {fi: Sauna, en: The sauna}
+  level: 1
+  source: own
+  sentences:
+    - fi: Lauantaina menemme saunaan.
+      en: On Saturday we go to the sauna.
+    - fi: Sauna on lämmin ja hiljainen.
+      en: The sauna is warm and quiet.
+    - fi: Heitän vettä kiukaalle.
+      en: I throw water on the sauna stove.
+    - fi: Sen jälkeen juomme kylmää vettä ja juttelemme.
+      en: After that we drink cold water and chat.
+
+- id: p09
+  title: {fi: Uusi kieli, en: A new language}
+  level: 1
+  source: own
+  sentences:
+    - fi: Opiskelen suomea joka päivä.
+      en: I study Finnish every day.
+    - fi: Sanat ovat pitkiä, mutta ääntäminen on selkeää.
+      en: The words are long, but the pronunciation is clear.
+    - fi: Joskus en ymmärrä mitään.
+      en: Sometimes I don't understand anything.
+    - fi: Silloin kuuntelen lauseen uudelleen.
+      en: Then I listen to the sentence again.
+
+- id: p10
+  title: {fi: Ilta, en: Evening}
+  level: 1
+  source: own
+  sentences:
+    - fi: Ilta on rauhallinen.
+      en: The evening is calm.
+    - fi: Soitan vähän kitaraa ja kirjoitan päiväkirjaa.
+      en: I play a little guitar and write in my diary.
+    - fi: Ulkona on täysin pimeää.
+      en: Outside it is completely dark.
+    - fi: Sammutan valot ja menen nukkumaan.
+      en: I turn off the lights and go to sleep.

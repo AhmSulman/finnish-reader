@@ -1,0 +1,9 @@
+.venv/
+voices/
+__pycache__/
+
+# English clips use the lessac voice, whose training data is licensed for research only.
+# The page uses the browser voice for English when they are missing.
+site/audio/en/
+.vercel/
+.claude/

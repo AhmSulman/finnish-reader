@@ -1,0 +1,6 @@
+@yongsk0066/voikko 0.4.0 from https://www.npmjs.com/package/@yongsk0066/voikko
+Changes: dist/index.mjs renamed to dist/index.js (servers may mislabel .mjs); type files removed.
+Library: MPL-1.1 OR GPL-2.0-or-later OR LGPL-2.1-or-later.
+Finnish dictionary (dict/): GPL version 2 or later. Copyright 2006-2026 Hannu Väisänen,
+Harri Pitkänen, Teemu Likonen and others.
+Source code: https://github.com/yongsk0066/corevoikko and https://github.com/voikko/corevoikko

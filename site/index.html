@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lukija: a Finnish reader</title>
+<meta name="claude:search" content="A Finnish reading app for beginners. Short everyday paragraphs in Finnish with English lines underneath; point at a word to hear it, or play each sentence Finnish then English. A calm reading page with a paragraph picker, listen modes and an English toggle, like a bilingual graded reader.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand">Lukija <span class="sub">Finnish reader</span></div>
+  <nav class="tabs" aria-label="Main menu">
+    <a href="#reader" data-tab="reader">Reader</a>
+    <a href="#dictionary" data-tab="dictionary">Dictionary</a>
+    <a href="#grammar" data-tab="grammar">Grammar</a>
+    <a href="#writing" data-tab="writing">Writing</a>
+    <a href="#speaking" data-tab="speaking">Speaking</a>
+  </nav>
+  <nav class="nav" id="reader-nav" aria-label="Paragraph">
+    <button id="prev" class="icon" aria-label="Previous paragraph" title="Previous (←)">‹</button>
+    <select id="picker" aria-label="Choose a paragraph"></select>
+    <button id="next" class="icon" aria-label="Next paragraph" title="Next (→)">›</button>
+  </nav>
+</header>
+
+<main id="reader" class="reader">
+  <h1 id="title" class="title"></h1>
+  <p id="title-en" class="title-en"></p>
+
+  <div class="controls">
+    <button id="play" class="primary" title="Play or stop (space)">▶ Play paragraph</button>
+    <div class="seg" role="radiogroup" aria-label="Listen mode">
+      <button data-mode="fi-en" role="radio">Finnish, then English</button>
+      <button data-mode="en-fi" role="radio">English, then Finnish</button>
+      <button data-mode="fi" role="radio">Finnish only</button>
+    </div>
+    <label class="toggle"><input id="show-en" type="checkbox"> Show English <kbd>E</kbd></label>
+  </div>
+
+  <ol id="sentences" class="sentences"></ol>
+
+  <p class="hint">Point at a Finnish word to hear it, or click it to see what it means. Press 🎤 to practise saying a sentence. Press ▶ beside a sentence to hear it in the chosen order. If hovering is silent at first, click once anywhere on the page.</p>
+  <p id="notice" class="notice" hidden></p>
+</main>
+
+<main id="view-dictionary" class="reader" hidden></main>
+<main id="view-grammar" class="reader" hidden></main>
+<main id="view-writing" class="reader" hidden></main>
+<main id="view-speaking" class="reader" hidden></main>
+
+<aside id="word-card" class="word-card" aria-live="polite" hidden></aside>
+
+<footer class="foot">
+  <span id="audio-source"></span>
+  <span id="credits"></span>
+</footer>
+
+<script src="data.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/lessons.js"></script>
+<script src="app.js"></script>
+<script src="js/services.js"></script>
+<script src="js/dictionary.js"></script>
+<script src="js/grammar.js"></script>
+<script src="js/writing.js"></script>
+<script src="js/speaking.js"></script>
+<script src="js/router.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+# Lukija: learn Finnish by reading, writing and speaking
+
+A static site with no accounts and no running costs:
+
+- **Reader:** point at a word to hear it, click it for its meaning, play sentences in Finnish and English.
+- **Dictionary:** Finnish to English, live from Wiktionary (CC BY-SA 4.0).
+- **Grammar:** eight short lessons with exercises (`site/js/lessons.js`).
+- **Writing:** write to a prompt and check spelling and basic grammar. Runs in the browser with Voikko.
+- **Speaking:** record yourself, compare with the example, and see which words were recognised, with a
+  confidence label. Matching is relaxed by default so an accent is fine. Chrome normally sends your voice
+  to Google for this, so the page asks first.
+
+```
+content/paragraphs.yaml   the texts, as Finnish–English sentence pairs (edit this)
+tools/build.py            turns the YAML into site/data.js and renders audio with Piper
+site/                     the whole website: index.html, app.js, style.css, data.js, audio/
+voices/                   Piper voice files (downloaded, not committed)
+```
+
+## Run it on Windows (PowerShell, inside this folder)
+
+Double-click `run.bat`. It creates `.venv`, installs the requirements and opens http://localhost:8000.
+It needs Python 3.11, 3.12 or 3.13, because Piper can't be installed on 3.15 yet.
+
+To make audio, install ffmpeg (`winget install Gyan.FFmpeg`), open a new terminal and run `run.bat audio`.
+
+### By hand
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r tools\requirements.txt
+```
+
+Download the two voices (about 60 MB each):
+
+```powershell
+python -m piper_tts.download_voices fi_FI-harri-medium en_US-lessac-medium --data-dir voices
+```
+
+Make the audio and the data file:
+
+```powershell
+python tools\build.py --audio
+```
+
+The first run renders 230 clips (40 sentences in two languages, plus 150 words).
+Later runs only render what's new or changed.
+
+Open it:
+
+```powershell
+python -m http.server 8000 --directory site
+```
+
+Then go to http://localhost:8000. Opening `site\index.html` directly works for reading, but the writing check needs the server.
+
+## Options
+
+- `--format mp3` writes MP3 instead of Opus. Use it if a browser, for example an older iPhone, won't play the `.ogg` files. The page falls back to the browser's own voice for any clip that fails.
+- `--word-speed 1.3` makes single-word clips slower (1.0 is normal speed, default 1.15).
+- `--fi-voice` / `--en-voice` pick other Piper voices, for example `en_GB-alan-medium`.
+- `python tools\build.py` with no `--audio` only rebuilds `data.js`. Without audio the page uses the browser's speech voices, and many browsers have no Finnish voice.
+
+## Adding texts
+
+Add a paragraph to `content/paragraphs.yaml` and run the build again. Keep one English line per Finnish line.
+The ten paragraphs there now are starter texts written for this app; replace them freely.
+
+Tatoeba pairs use the same format plus a `tatoeba:` line with the sentence ids and authors
+(see the comment at the top of the YAML). Tatoeba text is CC BY 2.0 FR, so the build collects
+those into a credits line on the page. Don't use Tatoeba's audio; its licence varies per speaker.
+
+## Deploying to Vercel (when you're ready)
+
+Push this folder to GitHub, import it in Vercel, set **Root Directory** to `site`
+and leave the build command empty. The Finnish clips in `site/audio/fi/` ship with the site.
+
+## Tests
+
+```
+node --test "tests/*.test.mjs"
+```
+
+## Licences
+
+- Piper voice `fi_FI-harri-medium`: CC0.
+- Piper voice `en_US-lessac-medium`: its training data is licensed for research only, so `site/audio/en/` isn't
+  committed or deployed. The page uses the browser's English voice there instead.
+- Voikko (`site/vendor/voikko/`): MPL-1.1, GPL-2.0-or-later or LGPL-2.1-or-later. Its Finnish dictionary is
+  GPL-2.0-or-later. See `NOTICE.txt` there.
+- Piper itself (`piper-tts`) is GPL-3.0. It only runs on your PC at build time and doesn't ship with the site.
