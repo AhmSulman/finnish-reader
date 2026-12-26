@@ -114,6 +114,11 @@ node --test "tests/*.test.mjs"
 
 ## Licences
 
+Lukija is free software: Copyright (C) 2026 Ahmed Salman, licensed under the GNU General Public License,
+version 3 or (at your option) any later version. It comes with no warranty. See `LICENSE`.
+
+These parts keep their own licences:
+
 - Vocabulary meanings (`site/vocab.js`): shortened from English Wiktionary, CC BY-SA 4.0.
 - Piper voice `fi_FI-harri-medium`: CC0.
 - Piper voice `en_US-lessac-medium`: its training data is licensed for research only, so `site/audio/en/` isn't
