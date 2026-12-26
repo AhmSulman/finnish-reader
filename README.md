@@ -75,7 +75,7 @@ Then go to http://localhost:8000. Opening `site\index.html` directly works for r
 ## Adding texts
 
 Add a paragraph to `content/paragraphs.yaml` and run the build again. Keep one English line per Finnish line.
-The texts there now were written for this app; replace them freely. Level 1 and the last seven chapters have no recorded clips, to keep the repo small.
+The texts there now were written for this app; replace them freely.
 
 Tatoeba pairs use the same format plus a `tatoeba:` line with the sentence ids and authors
 (see the comment at the top of the YAML). Tatoeba text is CC BY 2.0 FR, so the build collects
@@ -115,7 +115,7 @@ Uses OpenAI's Sign in with ChatGPT: OAuth with PKCE and OpenID Connect, with no 
 ## Free assistant (Poro 2)
 
 `run.bat assistant` installs LM Studio and downloads Poro 2 8B, a Finnish-trained model (about 6 GB in all). It runs on your computer only,
-with no account. New: the setup hasn't been tried with the real model yet. Test it with `.venv\Scripts\python tests\test_localai.py`.
+with no account. On a 2017 laptop with no graphics card it takes one to two minutes per answer, and its explanations are sometimes wrong. Test it with `.venv\Scripts\python tests\test_localai.py`.
 
 ## Tests
 

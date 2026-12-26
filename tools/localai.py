@@ -14,6 +14,9 @@ from chatgpt import TUTOR, ChatGPTError
 MODEL = "poro-2-8b"  # the name we load it under
 LMS = Path.home() / ".lmstudio" / "bin" / "lms.exe"
 CONTEXT = 4096
+# In a real test Poro corrected well, but added wrong claims about spoken Finnish and took two minutes.
+SHORT = (" Answer in at most 60 words. When correcting, give the corrected sentence, then one short reason per change."
+         " Say nothing about spoken Finnish unless asked.")
 MESSAGES = {
     "not_installed": "LM Studio or the Poro 2 model isn't installed yet. Close Lukija and run: run.bat assistant",
     "start_failed": "The Finnish model couldn't start. Close other programs to free memory, then try again.",
@@ -92,8 +95,8 @@ class LocalAI:
         return kept
 
     def chat(self, messages):
-        body = {"model": MODEL, "messages": [{"role": "system", "content": TUTOR}, *self.fit(messages)],
-                "stream": True, "temperature": 0.3, "max_tokens": 600}
+        body = {"model": MODEL, "messages": [{"role": "system", "content": TUTOR + SHORT}, *self.fit(messages)],
+                "stream": True, "temperature": 0.3, "max_tokens": 300}
         request = urllib.request.Request(self.base + "/chat/completions", json.dumps(body).encode(),
                                          {"Content-Type": "application/json"})
         try:

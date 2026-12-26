@@ -38,7 +38,7 @@
       "The confidence label shows how sure the computer was about what it heard. It isn't a grade for you."),
     part("Assistant",
       "Press 💬 at the top to open or close it. Ask about a word, have your writing corrected, or be quizzed on a text.",
-      "It runs in the copy of Lukija on your own Windows computer. Continue with ChatGPT starts that copy, once you have opened Lukija.bat there the first time. There you can use Poro 2 (new, still being tested), a free Finnish model that runs on your computer with no account, or your ChatGPT account. Your ChatGPT sign-in stays in a file on your computer until you sign out.",
+      "It runs in the copy of Lukija on your own Windows computer. Continue with ChatGPT starts that copy, once you have opened Lukija.bat there the first time. There you can use Poro 2, a free but slow Finnish model that runs on your computer with no account, or your ChatGPT account. Your ChatGPT sign-in stays in a file on your computer until you sign out.",
       "With Poro 2, nothing leaves your computer. With ChatGPT, your messages go to OpenAI and count towards your plan. The conversation isn't saved, and disappears when you reload the page."),
     part("Saving your progress",
       "Your progress lives in this browser, on this device. Clearing the browser's data deletes it.",

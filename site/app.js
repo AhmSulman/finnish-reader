@@ -205,7 +205,7 @@
     const list = add(box, "ul", {}), known = () => !!store.get("words", {})[p.id];
     for (const { fi, en } of p.newWords) {
       const li = add(list, "li", {});
-      const b = add(li, "button", { className: "try-word", textContent: fi, lang: "fi", onclick: () => { stopAll(); say(DATA.words[fi], fi, "fi", 0.85); } });
+      const b = add(li, "button", { className: "try-word", textContent: fi, lang: "fi", onclick: () => { stopAll(); say(DATA.words[fi.toLowerCase()], fi, "fi", 0.85); } });
       b.setAttribute("aria-label", "Hear " + fi);
       add(li, "span", { className: "muted", textContent: en });
     }

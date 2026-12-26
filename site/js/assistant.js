@@ -56,7 +56,7 @@
   const startButton = (text) => el("button", { class: "chatgpt-button", onclick: () => { location.href = "lukija:login"; } }, text);
   const onWindows = /Windows/.test(navigator.userAgent);
   function drawHosted() {
-    const why = el("p", { class: "muted" }, "OpenAI lets public websites offer ChatGPT sign-in only after approving them, so the assistant runs in the copy of Lukija on your own computer. That copy will also offer Poro 2, a free Finnish model that needs no account. It is still being tested. Progress you made here stays here; use Save and Load JSON to move it.");
+    const why = el("p", { class: "muted" }, "OpenAI lets public websites offer ChatGPT sign-in only after approving them, so the assistant runs in the copy of Lukija on your own computer. That copy will also offer Poro 2, a free Finnish model that needs no account. It is slow, and its explanations are sometimes wrong. Progress you made here stays here; use Save and Load JSON to move it.");
     if (!onWindows) return body.replaceChildren(el("p", {}, "The ChatGPT assistant works only when Lukija runs on a Windows computer."), why);
     body.replaceChildren(el("p", {}, "Ask about words and grammar, or have your Finnish corrected."),
       startButton("Continue with ChatGPT"),
@@ -141,7 +141,7 @@
         el("button", { class: "ghost small", onclick: (e) => { store.set("planNoticeSeen", true); e.target.parentElement.remove(); } }, "Got it")),
       log, ideas, el("div", { class: "composer" }, input, send),
       gpt ? el("p", { class: "muted small-print" }, "Using ChatGPT plan · ", link(USAGE, "Manage usage"), " · Your messages go to OpenAI. It can make mistakes.")
-        : el("p", { class: "muted small-print" }, "Using Poro 2 on this computer. Nothing is sent anywhere. Answers can be slow, and it makes mistakes, so check anything important."),
+        : el("p", { class: "muted small-print" }, "Using Poro 2 on this computer. Nothing is sent anywhere. An answer can take a minute or two. Its corrections are more reliable than its explanations, which are sometimes wrong."),
       el("div", { class: "row" }, picker, el("button", { class: "ghost small", onclick: () => { running?.abort(); chat = []; draw(); } }, "New chat"),
         gpt && signOutButton(), gpt && el("button", { class: "ghost small", onclick: () => signIn(true) }, "Other account"),
         gpt ? el("button", { class: "ghost small", onclick: () => use("poro") }, "Use free model")

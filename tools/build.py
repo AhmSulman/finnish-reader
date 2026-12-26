@@ -161,7 +161,10 @@ class Renderer:
 
     def render(self, lang: str, text: str, out: Path, slow: bool = False) -> None:
         out.parent.mkdir(parents=True, exist_ok=True)
-        cfg = self.SynthesisConfig(length_scale=self.word_scale if slow else None)
+        # On its own, a word comes out steadier as a one-word sentence with little randomness.
+        cfg = self.SynthesisConfig(length_scale=self.word_scale, noise_scale=0.333, noise_w_scale=0.0) if slow else self.SynthesisConfig()
+        if slow:
+            text = text[:1].upper() + text[1:] + "."
         with tempfile.TemporaryDirectory() as tmp:
             wav_path = Path(tmp) / "clip.wav"
             with wave.open(str(wav_path), "wb") as wf:
@@ -225,7 +228,8 @@ def build(args: argparse.Namespace) -> None:
         })
 
     # Words from the Vocabulary tab get a clip too (see content/vocabulary.txt).
-    for word in vocabulary_words():
+    # So do the new words of each text, which are phrases now and then.
+    for word in vocabulary_words() + [w["fi"] for p in paragraphs for w in p.get("words", [])]:
         k = word_key(word)
         if k not in words:
             words[k] = clip("fi", "w", k)

@@ -1,4 +1,5 @@
 // Run: node --test tests/
+import { readdirSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -174,4 +175,13 @@ test("voice labels, greetings and the word of the day", () => {
   const items = ["a", "b", "c"], day = (d, h) => L.ofTheDay(items, new Date(2026, 11, d, h));
   assert.equal(day(26, 0), day(26, 23));
   assert.notEqual(day(26, 12), day(27, 12));
+});
+
+test("every Finnish sentence and new word has a recorded clip", () => {
+  const D = globalThis.READER_DATA, files = new Set(readdirSync(new URL("../site/audio/fi", import.meta.url)));
+  const has = (clip) => !!clip && files.has(clip.slice(3));
+  for (const p of D.paragraphs) {
+    for (const x of p.sentences) assert.ok(has(x.audio.fi), x.fi);
+    for (const w of p.newWords) assert.ok(has(D.words[w.fi.toLowerCase()]), w.fi);
+  }
 });
