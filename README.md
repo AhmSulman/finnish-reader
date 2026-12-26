@@ -3,6 +3,7 @@
 A static site with no accounts and no running costs:
 
 - **Path:** ten guided steps, each with reading, grammar, writing and speaking tasks that tick themselves off.
+- **Assistant:** a ChatGPT sidebar for questions and corrections. Local copy only (see below).
 - **Guide:** how to use it all.
 - **Save:** keeps a checkpoint and downloads a detailed JSON record (answers, texts, lookups, speaking results, no audio).
   Go back to a checkpoint or load a file at the bottom of the Path tab.
@@ -95,6 +96,15 @@ Add words to `content/vocabulary.txt`, then fetch their meanings from Wiktionary
 node tools\build_vocab.mjs
 .\run.bat audio
 ```
+
+## ChatGPT assistant
+
+Uses OpenAI's Sign in with ChatGPT: OAuth with PKCE and OpenID Connect, with no API key.
+
+- **Plans:** OpenAI's help page says open-source tools are available to all ChatGPT users, while its developer docs mention only Plus and Pro. A Free account hasn't been tried yet.
+- It works with `run.bat` only. OpenAI requires the sign-in to return to `127.0.0.1` for open-source and local apps. Public sites need OpenAI's approval: https://openai.com/form/sign-in-with-chatgpt-interest/
+- `tools/chatgpt.py` keeps the user's name, email and tokens (never a password) in `%LOCALAPPDATA%\Lukija\chatgpt.json`, readable by anyone using your Windows account. The page never receives them.
+- Test it with `.venv\Scripts\python tests\test_chatgpt.py`.
 
 ## Tests
 

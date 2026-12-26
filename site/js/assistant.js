@@ -1,0 +1,176 @@
+// The ChatGPT sidebar. Signing in and all requests go through tools/serve.py on this
+// computer, which keeps the tokens. This page never sees them.
+(() => {
+  "use strict";
+  const L = globalThis.Lukija, { el, store } = L;
+  const panel = document.getElementById("assistant"), toggle = document.getElementById("assistant-toggle");
+  const local = ["localhost", "127.0.0.1"].includes(location.hostname);
+  const USAGE = "https://chatgpt.com/settings/usage";
+  const link = (href, text, cls) => el("a", { href, target: "_blank", rel: "noopener", class: cls }, text);
+  let account = null, models = [], chat = [], running = null, problem = "";
+
+  async function api(path, body) {
+    let r;
+    try {
+      r = await fetch("/api/chatgpt/" + path, body && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    } catch { throw new Error("Lukija's server isn't running. Start it again with run.bat."); }
+    if (r.headers.get("Content-Type")?.startsWith("application/x-ndjson")) return r;
+    const data = await r.json().catch(() => null);
+    if (!data) throw new Error("Close Lukija's window and start run.bat again to turn on the assistant.");
+    if (!r.ok) throw Object.assign(new Error(data.message || "Something went wrong. Please try again."), { code: data.error });
+    return data;
+  }
+
+  const body = el("div", { class: "assistant-body" });
+  panel.append(el("div", { class: "assistant-head" }, el("h2", {}, "Finnish assistant"),
+    el("button", { class: "icon", "aria-label": "Close the assistant", onclick: () => open(false) }, "×")), body);
+
+  function open(on, focus = true) {
+    panel.hidden = !on;
+    document.body.classList.toggle("with-assistant", on);
+    toggle.setAttribute("aria-expanded", String(on));
+    store.set("assistant", on);
+    if (on) { if (!account) load(); if (focus) (panel.querySelector("textarea") || panel.querySelector("button")).focus(); }
+    else if (focus) toggle.focus();
+  }
+  toggle.onclick = () => open(panel.hidden);
+  panel.addEventListener("keydown", (e) => { e.stopPropagation(); if (e.key === "Escape") open(false); });
+
+  async function load() {
+    if (!local) return body.replaceChildren(
+      el("p", {}, "The ChatGPT assistant works only when Lukija runs on your own computer."),
+      el("p", { class: "muted" }, "OpenAI lets public websites offer ChatGPT sign-in only after approving them, and this site isn't approved. Everything else in Lukija works here as usual."));
+    body.replaceChildren(el("p", { class: "muted" }, "Loading…"));
+    try {
+      account = await api("status");
+      models = account.plan ? (await api("models")).models : [];
+      problem = "";
+    } catch (e) {
+      problem = e.message;
+      if (e.code === "signed_out") account = { signedIn: false };
+    }
+    draw();
+  }
+
+  async function signIn(newAccount) {
+    try {
+      const { url } = await api("login", { newAccount });
+      sessionStorage.setItem("lukija.return", location.hash);
+      location.href = url;
+    } catch (e) { problem = e.message; draw(); }
+  }
+
+  function draw() {
+    const trouble = problem && el("p", { class: "notice", role: "alert" }, problem);
+    if (!account) return body.replaceChildren(trouble || "", el("button", { class: "ghost", onclick: load }, "Try again"));
+    if (!account.plan) return body.replaceChildren(...[trouble,
+      el("p", {}, "Ask about words and grammar, or have your Finnish corrected."),
+      account.signedIn && el("p", {}, `You're signed in as ${account.email || "a ChatGPT user"}, but Lukija isn't allowed to use your ChatGPT plan yet.`),
+      el("button", { class: "chatgpt-button", onclick: () => signIn(false) }, "Continue with ChatGPT"),
+      el("p", { class: "muted" }, "You sign in on OpenAI's own page, and no API key is needed. Answers count towards your ChatGPT plan's limits. Your sign-in is saved in a file on this computer until you sign out."),
+      account.signedIn && signOutButton()].filter(Boolean));
+    drawChat(trouble);
+  }
+  const signOutButton = () => el("button", { class: "ghost small", onclick: async () => {
+    running?.abort();
+    try {
+      const { revoked } = await api("logout", {});
+      account = { signedIn: false }; chat = [];
+      problem = revoked ? "" : "You're signed out here, but OpenAI couldn't confirm it. You can also disconnect Lukija in ChatGPT's settings.";
+    } catch (e) { problem = e.message; }
+    draw();
+  } }, "Sign out");
+
+  function bubble(m) {
+    return el("div", { class: m.role === "user" ? "bubble mine" : "bubble" }, el("span", { class: "sr" }, m.role === "user" ? "You: " : "Assistant: "), m.shown ?? m.content);
+  }
+  function drawChat(trouble) {
+    const log = el("div", { class: "chat-log", role: "log", tabindex: "0", "aria-label": "Conversation" }, chat.map(bubble));
+    const input = el("textarea", { rows: "2", maxlength: "4000", placeholder: "Ask in English or Finnish", "aria-label": "Message to the assistant" });
+    const send = el("button", { class: "primary" }, "Send");
+    const ask = (content, shown) => { if (content.trim() && !running) talk(log, send, content.trim(), shown); };
+    const submit = () => { if (running) return running.abort(); ask(input.value); if (running) input.value = ""; };
+    send.onclick = submit;
+    input.onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!running) submit(); } };
+    const text = () => L.DATA.paragraphs[Math.min(store.get("idx", 0), L.DATA.paragraphs.length - 1)];
+    const ideas = el("div", { class: "row" },
+      el("button", { class: "chip", onclick: () => { const p = text(); ask(`Explain this Finnish text sentence by sentence, with the most useful grammar:\n${p.sentences.map((s) => s.fi).join(" ")}`, `Explain the text “${p.title.fi}”`); } }, "Explain my text"),
+      el("button", { class: "chip", onclick: () => { const d = store.get("draft", "").trim(); if (d) ask("Correct my Finnish and explain the mistakes:\n" + d.slice(0, 8000), "Correct my writing: " + d); else { problem = "Write something in the Writing tab first."; draw(); } } }, "Correct my writing"),
+      el("button", { class: "chip", onclick: () => { const p = text(); ask(`Quiz me on this text, one question at a time. Wait for my answer each time.\n${p.sentences.map((s) => s.fi).join(" ")}`, `Quiz me on “${p.title.fi}”`); } }, "Quiz me"));
+    const picker = models.length > 1 && el("select", { "aria-label": "Model", onchange: (e) => store.set("assistantModel", e.target.value) },
+      models.map((m) => el("option", { value: m.id, selected: m.id === model() }, m.name)));
+    body.replaceChildren(...[trouble,
+      !store.get("planNoticeSeen", false) && el("div", { class: "card plan-card" }, el("strong", {}, "You're using your ChatGPT plan"),
+        el("p", {}, "Questions you ask here count towards your ChatGPT plan. You can manage usage in ChatGPT's settings."),
+        el("button", { class: "ghost small", onclick: (e) => { store.set("planNoticeSeen", true); e.target.parentElement.remove(); } }, "Got it")),
+      log, ideas, el("div", { class: "composer" }, input, send),
+      el("p", { class: "muted small-print" }, "Using ChatGPT plan · ", link(USAGE, "Manage usage"), " · Your messages go to OpenAI. It can make mistakes."),
+      el("div", { class: "row" }, picker, el("button", { class: "ghost small", onclick: () => { running?.abort(); chat = []; draw(); } }, "New chat"), signOutButton(),
+        el("button", { class: "ghost small", onclick: () => signIn(true) }, "Other account")),
+      account.email && el("p", { class: "muted small-print" }, "Signed in as " + (account.name ? `${account.name} (${account.email})` : account.email))].filter(Boolean));
+    log.scrollTop = log.scrollHeight;
+  }
+  const model = () => (models.find((m) => m.id === store.get("assistantModel", "")) || models[0])?.id;
+
+  async function talk(log, send, content, shown) {
+    if (!model()) { problem = "No ChatGPT models are available for this account."; return draw(); }
+    const mine = { role: "user", content, shown }, answer = { role: "assistant", content: "" };
+    const control = running = new AbortController();
+    chat.push(mine);
+    const view = bubble({ role: "assistant", content: "…" });
+    log.append(bubble(mine), view);
+    log.scrollTop = log.scrollHeight;
+    send.textContent = "Stop";
+    problem = "";
+    const show = (piece) => {
+      const end = log.scrollHeight - log.scrollTop - log.clientHeight < 60;  // don't pull the reader down
+      answer.content += piece;
+      view.lastChild.textContent = answer.content;
+      if (end) log.scrollTop = log.scrollHeight;
+    };
+    let failed = null, finished = false;
+    try {
+      const r = await fetch("/api/chatgpt/chat", { method: "POST", headers: { "Content-Type": "application/json" }, signal: control.signal,
+        body: JSON.stringify({ model: model(), messages: chat.slice(-21).map(({ role, content }) => ({ role, content: content.slice(0, 20000) })) }) });
+      if (!r.ok) { const d = await r.json().catch(() => ({})); throw Object.assign(new Error(d.message || "Something went wrong. Please try again."), { code: d.error }); }
+      const reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
+      for (let rest = ""; ;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        const lines = (rest + value).split("\n");
+        rest = lines.pop();
+        for (const line of lines) {
+          const d = JSON.parse(line);
+          if (d.text) show(d.text);
+          else if (d.done) finished = true;
+          else if (d.error) throw Object.assign(new Error(d.message), { code: d.error });
+        }
+      }
+      if (!finished) throw new Error("The answer was cut off. Please try again.");
+    } catch (e) { if (!control.signal.aborted) failed = e instanceof TypeError ? new Error("Lukija's server isn't running. Start it again with run.bat.") : e; }
+    if (running !== control) return;  // a new chat has started
+    running = null;
+    if (!chat.includes(mine)) return draw();
+    if (answer.content) chat.push(answer); else chat.pop();
+    if (failed) problem = failed.message;
+    if (failed?.code === "signed_out") account = { signedIn: false };
+    const typed = panel.querySelector("textarea")?.value || "";
+    draw();
+    const box = panel.querySelector("textarea");
+    if (box) { box.value = typed || (failed && !answer.content && !shown ? content : ""); if (!panel.hidden) box.focus({ preventScroll: true }); }
+    if (failed?.code === "subscription_sharing_usage_limit_exceeded") panel.querySelector(".notice")?.append(" ", link(USAGE, "Manage usage"));
+  }
+
+  // Back from OpenAI's sign-in page.
+  const result = new URLSearchParams(location.search).get("chatgpt");
+  if (result) {
+    history.replaceState(null, "", location.pathname + (sessionStorage.getItem("lukija.return") || ""));
+    sessionStorage.removeItem("lukija.return");
+    open(true, false);
+    load().then(() => {
+      if (result === "ok") return;
+      problem = result === "denied" ? "Sign-in was cancelled." : "Sign-in didn't finish. Please try again.";
+      draw();
+    });
+  } else if (store.get("assistant", false) && innerWidth > 1100) open(true, false);
+})();

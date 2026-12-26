@@ -29,6 +29,7 @@
     <select id="picker" aria-label="Choose a paragraph"></select>
     <button id="next" class="icon" aria-label="Next paragraph" title="Next (→)">›</button>
   </nav>
+  <button id="assistant-toggle" class="ghost" aria-controls="assistant" aria-expanded="false" aria-label="Finnish assistant" title="Show or hide the Finnish assistant">💬</button>
   <button id="save" class="ghost" title="Save a checkpoint and download your record as JSON">Save</button>
 </header>
 
@@ -63,6 +64,8 @@
 <div id="toast" class="toast" role="status" hidden></div>
 <aside id="word-card" class="word-card" aria-live="polite" hidden></aside>
 
+<aside id="assistant" class="assistant" aria-label="Finnish assistant" hidden></aside>
+
 <footer class="foot">
   <span id="audio-source"></span>
   <span id="credits"></span>
@@ -85,5 +88,6 @@
 <script src="js/menu.js"></script>
 <script src="js/scroll.js"></script>
 <script src="js/router.js"></script>
+<script src="js/assistant.js"></script>
 </body>
 </html>
