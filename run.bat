@@ -39,7 +39,7 @@ if not exist voices mkdir voices
 if not exist site\audio\fi echo NOTE: no Piper audio yet, so the page uses browser voices. Run: run.bat audio
 echo Serving http://localhost:%PORT%  (Ctrl+C to stop)
 if not defined NO_BROWSER start "" "http://localhost:%PORT%"
-"%PY%" -m http.server %PORT% --bind 127.0.0.1 --directory site
+"%PY%" tools\serve.py %PORT%
 exit /b %errorlevel%
 
 :fail

@@ -13,6 +13,9 @@
     for (const n of names) node(n).hidden = n !== tab;
     document.getElementById("reader-nav").hidden = tab !== "reader";
     document.querySelectorAll(".tabs a").forEach((a) => (a.dataset.tab === tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+    // Keep the open tab in sight when the menu is wider than the screen.
+    const menu = document.querySelector(".tabs"), open = menu.querySelector("[aria-current]");
+    menu.scrollLeft = open.offsetLeft - menu.offsetLeft - (menu.clientWidth - open.offsetWidth) / 2;
     document.title = tab === "reader" ? "Lukija: a Finnish reader" : `${tab[0].toUpperCase()}${tab.slice(1)} · Lukija`;
     L.views[tab]?.show(args.filter(Boolean));
     scrollTo(0, 0);

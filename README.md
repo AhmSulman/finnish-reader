@@ -53,7 +53,7 @@ Later runs only render what's new or changed.
 Open it:
 
 ```powershell
-python -m http.server 8000 --directory site
+python tools\serve.py
 ```
 
 Then go to http://localhost:8000. Opening `site\index.html` directly works for reading, but the writing check needs the server.
