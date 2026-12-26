@@ -35,7 +35,7 @@
       "The confidence label shows how sure the computer was about what it heard. It isn't a grade for you."),
     part("Assistant",
       "Press 💬 at the top to open or close it. Ask about a word, have your writing corrected, or be quizzed on a text.",
-      "It works only when Lukija runs on your own computer with run.bat. Sign in with your ChatGPT account; no API key is needed. Your sign-in stays in a file on your computer until you sign out.",
+      "It runs in the copy of Lukija on your own Windows computer. Continue with ChatGPT starts that copy, once you have opened Lukija.bat there the first time. Sign in with your ChatGPT account; no API key is needed. Your sign-in stays in a file on your computer until you sign out.",
       "Your messages go to OpenAI and count towards your ChatGPT plan. The conversation isn't saved, and disappears when you reload the page."),
     part("Saving your progress",
       "Your progress lives in this browser, on this device. Clearing the browser's data deletes it.",

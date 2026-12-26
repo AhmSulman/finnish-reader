@@ -25,7 +25,8 @@ voices/                   Piper voice files (downloaded, not committed)
 
 ## Run it on Windows (PowerShell, inside this folder)
 
-Double-click `run.bat`. It creates `.venv`, installs the requirements and opens http://localhost:8000.
+Double-click `Lukija.bat`. It starts Lukija and opens the browser when it's ready, or just opens the browser if Lukija is already running.
+It uses `run.bat`, which creates `.venv`, installs the requirements and opens http://localhost:8000.
 It needs Python 3.11, 3.12 or 3.13, because Piper can't be installed on 3.15 yet.
 
 To make audio, install ffmpeg (`winget install Gyan.FFmpeg`), open a new terminal and run `run.bat audio`.
@@ -102,8 +103,10 @@ node tools\build_vocab.mjs
 Uses OpenAI's Sign in with ChatGPT: OAuth with PKCE and OpenID Connect, with no API key.
 
 - **Plans:** OpenAI's help page says open-source tools are available to all ChatGPT users, while its developer docs mention only Plus and Pro. A Free account hasn't been tried yet.
-- It works with `run.bat` only. OpenAI requires the sign-in to return to `127.0.0.1` for open-source and local apps. Public sites need OpenAI's approval: https://openai.com/form/sign-in-with-chatgpt-interest/
+- It works in the local copy only (`Lukija.bat`). OpenAI requires the sign-in to return to `127.0.0.1` for open-source and local apps. Public sites need OpenAI's approval: https://openai.com/form/sign-in-with-chatgpt-interest/
 - `tools/chatgpt.py` keeps the user's name, email and tokens (never a password) in `%LOCALAPPDATA%\Lukija\chatgpt.json`, readable by anyone using your Windows account. The page never receives them.
+- On the website, **Continue with ChatGPT** opens a `lukija:` link, which starts `Lukija.bat`. The file registers that link for your Windows
+  account each time it runs, so run it once more if you move the folder. To remove the link: `reg delete HKCU\Software\Classes\lukija /f`.
 - Test it with `.venv\Scripts\python tests\test_chatgpt.py`.
 
 ## Tests

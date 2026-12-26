@@ -5,6 +5,7 @@
   const L = globalThis.Lukija, { el, store } = L;
   const panel = document.getElementById("assistant"), toggle = document.getElementById("assistant-toggle");
   const local = ["localhost", "127.0.0.1"].includes(location.hostname);
+  const STOPPED = "Lukija isn't running. Double-click Lukija.bat to start it, then try again.";
   const USAGE = "https://chatgpt.com/settings/usage";
   const link = (href, text, cls) => el("a", { href, target: "_blank", rel: "noopener", class: cls }, text);
   let account = null, models = [], chat = [], running = null, problem = "";
@@ -13,10 +14,10 @@
     let r;
     try {
       r = await fetch("/api/chatgpt/" + path, body && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    } catch { throw new Error("Lukija's server isn't running. Start it again with run.bat."); }
+    } catch { throw Object.assign(new Error(STOPPED), { code: "stopped" }); }
     if (r.headers.get("Content-Type")?.startsWith("application/x-ndjson")) return r;
     const data = await r.json().catch(() => null);
-    if (!data) throw new Error("Close Lukija's window and start run.bat again to turn on the assistant.");
+    if (!data) throw new Error("Close Lukija's window and start Lukija.bat again to turn on the assistant.");
     if (!r.ok) throw Object.assign(new Error(data.message || "Something went wrong. Please try again."), { code: data.error });
     return data;
   }
@@ -37,9 +38,7 @@
   panel.addEventListener("keydown", (e) => { e.stopPropagation(); if (e.key === "Escape") open(false); });
 
   async function load() {
-    if (!local) return body.replaceChildren(
-      el("p", {}, "The ChatGPT assistant works only when Lukija runs on your own computer."),
-      el("p", { class: "muted" }, "OpenAI lets public websites offer ChatGPT sign-in only after approving them, and this site isn't approved. Everything else in Lukija works here as usual."));
+    if (!local) return drawHosted();
     body.replaceChildren(el("p", { class: "muted" }, "Loading…"));
     try {
       account = await api("status");
@@ -52,6 +51,21 @@
     draw();
   }
 
+  // The website can't sign in itself, so its button starts Lukija.bat through a lukija: link.
+  const startButton = (text) => el("button", { class: "chatgpt-button", onclick: () => { location.href = "lukija:login"; } }, text);
+  const onWindows = /Windows/.test(navigator.userAgent);
+  function drawHosted() {
+    const why = el("p", { class: "muted" }, "OpenAI lets public websites offer ChatGPT sign-in only after approving them, so the assistant runs in the copy of Lukija on your own computer. Progress you made here stays here; use Save and Load JSON to move it.");
+    if (!onWindows) return body.replaceChildren(el("p", {}, "The ChatGPT assistant works only when Lukija runs on a Windows computer."), why);
+    body.replaceChildren(el("p", {}, "Ask about words and grammar, or have your Finnish corrected."),
+      startButton("Continue with ChatGPT"),
+      el("p", {}, "This starts Lukija on your computer and opens the sign-in. If your browser asks, choose Open."),
+      el("h3", {}, "First time, or nothing happens?"),
+      el("ol", {}, el("li", {}, link("https://github.com/AhmSulman/finnish-reader/archive/refs/heads/main.zip", "Download Lukija"), " and extract the ZIP file."),
+        el("li", {}, "Double-click ", el("strong", {}, "Lukija.bat"), " once. It needs Python 3.11, 3.12 or 3.13."),
+        el("li", {}, "After that, the button above works.")), why);
+  }
+
   async function signIn(newAccount) {
     try {
       const { url } = await api("login", { newAccount });
@@ -61,7 +75,9 @@
   }
 
   function draw() {
-    const trouble = problem && el("p", { class: "notice", role: "alert" }, problem);
+    const trouble = problem === STOPPED && onWindows
+      ? el("div", { class: "notice", role: "alert" }, el("p", {}, STOPPED), startButton("Start Lukija"))
+      : problem && el("p", { class: "notice", role: "alert" }, problem);
     if (!account) return body.replaceChildren(trouble || "", el("button", { class: "ghost", onclick: load }, "Try again"));
     if (!account.plan) return body.replaceChildren(...[trouble,
       el("p", {}, "Ask about words and grammar, or have your Finnish corrected."),
@@ -147,7 +163,7 @@
         }
       }
       if (!finished) throw new Error("The answer was cut off. Please try again.");
-    } catch (e) { if (!control.signal.aborted) failed = e instanceof TypeError ? new Error("Lukija's server isn't running. Start it again with run.bat.") : e; }
+    } catch (e) { if (!control.signal.aborted) failed = e instanceof TypeError ? new Error(STOPPED) : e; }
     if (running !== control) return;  // a new chat has started
     running = null;
     if (!chat.includes(mine)) return draw();
@@ -162,7 +178,7 @@
   }
 
   // Back from OpenAI's sign-in page.
-  const result = new URLSearchParams(location.search).get("chatgpt");
+  const params = new URLSearchParams(location.search), result = params.get("chatgpt");
   if (result) {
     history.replaceState(null, "", location.pathname + (sessionStorage.getItem("lukija.return") || ""));
     sessionStorage.removeItem("lukija.return");
@@ -172,5 +188,9 @@
       problem = result === "denied" ? "Sign-in was cancelled." : "Sign-in didn't finish. Please try again.";
       draw();
     });
+  } else if (params.has("login") && local) {  // started by the website's button
+    history.replaceState(null, "", location.pathname + location.hash);
+    open(true, false);
+    load().then(() => { if (account && !account.plan && !problem) signIn(false); });
   } else if (store.get("assistant", false) && innerWidth > 1100) open(true, false);
 })();
