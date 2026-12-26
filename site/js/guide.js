@@ -6,7 +6,7 @@
   const part = (title, ...items) => el("section", {}, el("h2", {}, title), el("ul", {}, items.map((i) => el("li", {}, i))));
   view.append(el("h1", { class: "title" }, "Guide"), el("p", { class: "title-en" }, "How to learn with Lukija"),
     el("h2", {}, "Start here"),
-    el("ol", {}, el("li", {}, "Open ", go("path", "Path"), " and press Start. It takes you through ten texts, one task at a time."),
+    el("ol", {}, el("li", {}, "Open ", go("path", "Path"), " and press Start. Each chapter gives you the new words, then a short text that uses them. Grammar, writing and speaking are extra practice."),
       el("li", {}, "For each text: listen, do the grammar lesson, write a few sentences, then say some aloud."),
       el("li", {}, "Practise a few ", go("vocabulary", "Vocabulary"), " cards every day. Ten minutes a day works better than an hour once a week."),
       el("li", {}, "Press ", el("strong", {}, "Save"), " now and then to keep a copy of your progress.")),

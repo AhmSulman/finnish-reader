@@ -3,8 +3,8 @@
 # Each paragraph is a list of sentence pairs: one Finnish line and its English line.
 # Keep them paired one to one, because the reader plays and toggles them by index.
 #
-# The 10 paragraphs below are starter texts written for this app (source: own).
-# They are placeholders: replace or extend them with your own writing.
+# These texts were written for this app (source: own). Level 1 (b01-b12) comes first,
+# then level 2 (p01-p17). "words" are the new words, shown before the text.
 #
 # Tatoeba pairs fit the same format. Tatoeba text is CC BY 2.0 FR, so give each
 # such sentence its Tatoeba ids and author; build.py turns them into a credits list
@@ -19,10 +19,382 @@
 #       en: "..."
 #       tatoeba: {fi_id: 123456, en_id: 654321, fi_author: someuser, en_author: otheruser}
 
-- id: p01
-  title: {fi: Aamu, en: Morning}
+- id: b01
+  title: {fi: Huone, en: A room}
   level: 1
   source: own
+  words:
+    - {fi: huone, en: "room"}
+    - {fi: pieni, en: "small"}
+    - {fi: iso, en: "big"}
+    - {fi: uusi, en: "new"}
+    - {fi: valoisa, en: "bright"}
+    - {fi: pöytä, en: "table"}
+    - {fi: tuoli, en: "chair"}
+    - {fi: sänky, en: "bed"}
+    - {fi: ikkuna, en: "window"}
+    - {fi: iloinen, en: "happy"}
+    - {fi: koska, en: "because"}
+  sentences:
+    - fi: "Tämä on minun huoneeni."
+      en: "This is my room."
+    - fi: "Huone on pieni, mutta se on valoisa."
+      en: "The room is small, but it is bright."
+    - fi: "Pöytä on valkoinen ja tuoli on musta."
+      en: "The table is white and the chair is black."
+    - fi: "Sänky on uusi."
+      en: "The bed is new."
+    - fi: "Ikkuna on iso."
+      en: "The window is big."
+    - fi: "Olen iloinen, koska huone on minun."
+      en: "I am happy because the room is mine."
+
+- id: b02
+  title: {fi: Piha, en: The yard}
+  level: 1
+  source: own
+  words:
+    - {fi: piha, en: "yard"}
+    - {fi: penkki, en: "bench"}
+    - {fi: puu, en: "tree"}
+    - {fi: vanha, en: "old"}
+    - {fi: kukka, en: "flower"}
+    - {fi: punainen, en: "red"}
+    - {fi: keltainen, en: "yellow"}
+    - {fi: lapsi, en: "child"}
+    - {fi: lintu, en: "bird"}
+    - {fi: kissa, en: "cat"}
+    - {fi: laulaa, en: "to sing"}
+    - {fi: nukkua, en: "to sleep"}
+  sentences:
+    - fi: "Talon takana on piha."
+      en: "Behind the building there is a yard."
+    - fi: "Pihalla on penkki ja vanha puu."
+      en: "In the yard there is a bench and an old tree."
+    - fi: "Nämä kukat ovat punaisia ja nuo kukat ovat keltaisia."
+      en: "These flowers are red and those flowers are yellow."
+    - fi: "Lapset pelaavat jalkapalloa."
+      en: "The children play football."
+    - fi: "Linnut laulavat puussa."
+      en: "The birds sing in the tree."
+    - fi: "Kissat nukkuvat penkillä."
+      en: "The cats sleep on the bench."
+
+- id: b03
+  title: {fi: Leo ja Sanna, en: Leo and Sanna}
+  level: 1
+  source: own
+  words:
+    - {fi: espanjalainen, en: "Spanish"}
+    - {fi: suomalainen, en: "Finnish"}
+    - {fi: opiskelija, en: "student"}
+    - {fi: asua, en: "to live"}
+    - {fi: opiskella, en: "to study"}
+    - {fi: puhua, en: "to speak"}
+    - {fi: juoda, en: "to drink"}
+    - {fi: sama, en: "same"}
+    - {fi: talo, en: "house, building"}
+    - {fi: nyt, en: "now"}
+    - {fi: illalla, en: "in the evening"}
+  sentences:
+    - fi: "Leo on espanjalainen opiskelija."
+      en: "Leo is a Spanish student."
+    - fi: "Hän asuu nyt Tampereella."
+      en: "He lives in Tampere now."
+    - fi: "Sanna on suomalainen."
+      en: "Sanna is Finnish."
+    - fi: "Sanna opiskelee espanjaa, ja Leo opiskelee suomea."
+      en: "Sanna studies Spanish, and Leo studies Finnish."
+    - fi: "He asuvat samassa talossa."
+      en: "They live in the same building."
+    - fi: "Illalla he juovat teetä ja puhuvat suomea."
+      en: "In the evening they drink tea and speak Finnish."
+
+- id: b04
+  title: {fi: Uusi naapuri, en: A new neighbour}
+  level: 1
+  source: own
+  words:
+    - {fi: anteeksi, en: "excuse me, sorry"}
+    - {fi: kyllä, en: "yes"}
+    - {fi: täällä, en: "here"}
+    - {fi: kerros, en: "floor (of a building)"}
+    - {fi: kolmas, en: "third"}
+    - {fi: naapuri, en: "neighbour"}
+    - {fi: nimi, en: "name"}
+    - {fi: mistä, en: "from where"}
+    - {fi: tulla, en: "to come"}
+    - {fi: mutta, en: "but"}
+  sentences:
+    - fi: "Anteeksi, asutko sinä täällä?"
+      en: "Excuse me, do you live here?"
+    - fi: "Kyllä, asun kolmannessa kerroksessa."
+      en: "Yes, I live on the third floor."
+    - fi: "Oletko sinä uusi naapuri?"
+      en: "Are you the new neighbour?"
+    - fi: "Olen. Minun nimeni on Leo."
+      en: "Yes, I am. My name is Leo."
+    - fi: "Mistä sinä tulet?"
+      en: "Where do you come from?"
+    - fi: "Tulen Espanjasta, mutta opiskelen Tampereella."
+      en: "I come from Spain, but I study in Tampere."
+
+- id: b05
+  title: {fi: Avaimet, en: The keys}
+  level: 1
+  source: own
+  words:
+    - {fi: avain, en: "key"}
+    - {fi: missä, en: "where"}
+    - {fi: etsiä, en: "to look for"}
+    - {fi: laukku, en: "bag"}
+    - {fi: kirja, en: "book"}
+    - {fi: puhelin, en: "phone"}
+    - {fi: takki, en: "coat"}
+    - {fi: tasku, en: "pocket"}
+    - {fi: lähteä, en: "to leave"}
+    - {fi: yliopisto, en: "university"}
+  sentences:
+    - fi: "Missä avaimet ovat?"
+      en: "Where are the keys?"
+    - fi: "Ne eivät ole pöydällä."
+      en: "They are not on the table."
+    - fi: "Leo etsii avaimia laukusta."
+      en: "Leo looks for the keys in the bag."
+    - fi: "Laukussa on kirja ja puhelin."
+      en: "In the bag there is a book and a phone."
+    - fi: "Avaimet ovat takin taskussa!"
+      en: "The keys are in the coat pocket!"
+    - fi: "Nyt Leo lähtee yliopistoon."
+      en: "Now Leo leaves for the university."
+
+- id: b06
+  title: {fi: Kissa, en: A cat}
+  level: 1
+  source: own
+  words:
+    - {fi: kissa, en: "cat"}
+    - {fi: vihreä, en: "green"}
+    - {fi: silmä, en: "eye"}
+    - {fi: pitkä, en: "long"}
+    - {fi: häntä, en: "tail"}
+    - {fi: vain, en: "only"}
+    - {fi: yksi, en: "one"}
+    - {fi: kasvi, en: "plant"}
+    - {fi: haluta, en: "to want"}
+    - {fi: syödä, en: "to eat"}
+  sentences:
+    - fi: "Sannalla on kissa."
+      en: "Sanna has a cat."
+    - fi: "Kissan nimi on Helmi."
+      en: "The cat's name is Helmi."
+    - fi: "Helmillä on vihreät silmät ja pitkä häntä."
+      en: "Helmi has green eyes and a long tail."
+    - fi: "Leolla ei ole kissaa."
+      en: "Leo does not have a cat."
+    - fi: "Hänellä on vain yksi kasvi."
+      en: "He only has one plant."
+    - fi: "Helmi haluaa syödä kasvin!"
+      en: "Helmi wants to eat the plant!"
+
+- id: b07
+  title: {fi: Painava laatikko, en: A heavy box}
+  level: 1
+  source: own
+  words:
+    - {fi: painava, en: "heavy"}
+    - {fi: laatikko, en: "box"}
+    - {fi: voida, en: "can, to be able to"}
+    - {fi: auttaa, en: "to help"}
+    - {fi: totta kai, en: "of course"}
+    - {fi: mihin, en: "to where"}
+    - {fi: viedä, en: "to take (somewhere)"}
+    - {fi: kellari, en: "basement"}
+    - {fi: osata, en: "to know how to"}
+    - {fi: korjata, en: "to fix"}
+    - {fi: lamppu, en: "lamp"}
+  sentences:
+    - fi: "Sannalla on painava laatikko."
+      en: "Sanna has a heavy box."
+    - fi: "Voitko auttaa minua?"
+      en: "Can you help me?"
+    - fi: "Totta kai voin auttaa."
+      en: "Of course I can help."
+    - fi: "Mihin haluat viedä laatikon?"
+      en: "Where do you want to take the box?"
+    - fi: "Haluan viedä sen kellariin."
+      en: "I want to take it to the basement."
+    - fi: "Osaatko korjata tämän lampun?"
+      en: "Do you know how to fix this lamp?"
+
+- id: b08
+  title: {fi: Torilla, en: At the market}
+  level: 1
+  source: own
+  words:
+    - {fi: tori, en: "market"}
+    - {fi: lauantaina, en: "on Saturday"}
+    - {fi: ostaa, en: "to buy"}
+    - {fi: peruna, en: "potato"}
+    - {fi: mansikka, en: "strawberry"}
+    - {fi: kala, en: "fish"}
+    - {fi: maksaa, en: "to cost, to pay"}
+    - {fi: kahdeksan, en: "eight"}
+    - {fi: pulla, en: "sweet bun"}
+    - {fi: myös, en: "also"}
+    - {fi: paljon, en: "a lot"}
+    - {fi: ihminen, en: "person"}
+  sentences:
+    - fi: "Lauantaina Sanna menee torille."
+      en: "On Saturday Sanna goes to the market."
+    - fi: "Hän ostaa perunoita ja mansikoita."
+      en: "She buys potatoes and strawberries."
+    - fi: "Hän ostaa myös yhden kalan."
+      en: "She also buys one fish."
+    - fi: "Kala maksaa kahdeksan euroa."
+      en: "The fish costs eight euros."
+    - fi: "Leo ostaa kahvia ja pullan."
+      en: "Leo buys coffee and a bun."
+    - fi: "Torilla on paljon ihmisiä."
+      en: "There are a lot of people at the market."
+
+- id: b09
+  title: {fi: Puhelin, en: The phone}
+  level: 1
+  source: own
+  words:
+    - {fi: toimia, en: "to work (of a thing)"}
+    - {fi: soittaa, en: "to call, to play"}
+    - {fi: akku, en: "battery"}
+    - {fi: tyhjä, en: "empty"}
+    - {fi: ymmärtää, en: "to understand"}
+    - {fi: ongelma, en: "problem"}
+    - {fi: painaa, en: "to press"}
+    - {fi: nappi, en: "button"}
+    - {fi: käynnistyä, en: "to start up"}
+    - {fi: rikki, en: "broken"}
+    - {fi: sanoa, en: "to say"}
+  sentences:
+    - fi: "Leon puhelin ei toimi."
+      en: "Leo's phone does not work."
+    - fi: "Hän ei voi soittaa Sannalle."
+      en: "He cannot call Sanna."
+    - fi: "Akku ei ole tyhjä."
+      en: "The battery is not empty."
+    - fi: "Leo ei ymmärrä ongelmaa."
+      en: "Leo does not understand the problem."
+    - fi: "Sanna painaa nappia, ja puhelin käynnistyy."
+      en: "Sanna presses a button, and the phone starts."
+    - fi: "Puhelin ei ole rikki, Sanna sanoo."
+      en: "The phone is not broken, Sanna says."
+
+- id: b10
+  title: {fi: Harrastukset, en: Hobbies}
+  level: 1
+  source: own
+  words:
+    - {fi: harrastus, en: "hobby"}
+    - {fi: pitää, en: "to like (with -sta)"}
+    - {fi: musiikki, en: "music"}
+    - {fi: kuoro, en: "choir"}
+    - {fi: joka, en: "every"}
+    - {fi: tiistai, en: "Tuesday"}
+    - {fi: jalkapallo, en: "football"}
+    - {fi: ruoanlaitto, en: "cooking"}
+    - {fi: sää, en: "weather"}
+    - {fi: kylmä, en: "cold"}
+    - {fi: hiihtää, en: "to ski"}
+    - {fi: yhdessä, en: "together"}
+    - {fi: kaatua, en: "to fall over"}
+    - {fi: usein, en: "often"}
+  sentences:
+    - fi: "Sanna pitää musiikista."
+      en: "Sanna likes music."
+    - fi: "Hän laulaa kuorossa joka tiistai."
+      en: "She sings in a choir every Tuesday."
+    - fi: "Leo pitää jalkapallosta ja ruoanlaitosta."
+      en: "Leo likes football and cooking."
+    - fi: "Hän ei pidä kylmästä säästä."
+      en: "He does not like cold weather."
+    - fi: "Talvella he hiihtävät yhdessä."
+      en: "In winter they ski together."
+    - fi: "Leo kaatuu usein, mutta hän pitää hiihtämisestä."
+      en: "Leo often falls, but he likes skiing."
+
+- id: b11
+  title: {fi: Leipomo, en: The bakery}
+  level: 1
+  source: own
+  words:
+    - {fi: leipomo, en: "bakery"}
+    - {fi: työ, en: "work"}
+    - {fi: työpäivä, en: "working day"}
+    - {fi: täytyy, en: "must, has to"}
+    - {fi: herätä, en: "to wake up"}
+    - {fi: pestä, en: "to wash"}
+    - {fi: käsi, en: "hand"}
+    - {fi: paistaa, en: "to bake, to shine"}
+    - {fi: leipä, en: "bread"}
+    - {fi: loppua, en: "to end"}
+    - {fi: tarvita, en: "to need"}
+    - {fi: tehdä, en: "to do, to make"}
+  sentences:
+    - fi: "Leo on töissä leipomossa."
+      en: "Leo works at a bakery."
+    - fi: "Hänen täytyy herätä kello neljä."
+      en: "He has to wake up at four o'clock."
+    - fi: "Leipomossa täytyy pestä kädet."
+      en: "In the bakery you have to wash your hands."
+    - fi: "Leo paistaa leipää ja pullia."
+      en: "Leo bakes bread and buns."
+    - fi: "Kello kaksitoista hänen työpäivänsä loppuu."
+      en: "At twelve o'clock his working day ends."
+    - fi: "Nyt hänen ei tarvitse tehdä mitään."
+      en: "Now he does not have to do anything."
+
+- id: b12
+  title: {fi: Järvellä, en: At the lake}
+  level: 1
+  source: own
+  words:
+    - {fi: järvi, en: "lake"}
+    - {fi: kesällä, en: "in summer"}
+    - {fi: mukana, en: "along, with"}
+    - {fi: juusto, en: "cheese"}
+    - {fi: mehu, en: "juice"}
+    - {fi: vesi, en: "water"}
+    - {fi: aurinko, en: "sun"}
+    - {fi: paistaa, en: "to shine, to bake"}
+    - {fi: uida, en: "to swim"}
+    - {fi: kotiin, en: "(to) home"}
+    - {fi: kerta, en: "time, occasion"}
+  sentences:
+    - fi: "Kesällä Sanna ja Leo menevät järvelle."
+      en: "In summer Sanna and Leo go to the lake."
+    - fi: "Heillä on mukana leipää, juustoa ja mehua."
+      en: "They have bread, cheese and juice with them."
+    - fi: "Vesi on kylmää, mutta aurinko paistaa."
+      en: "The water is cold, but the sun is shining."
+    - fi: "Leo haluaa uida, mutta Sanna ei halua."
+      en: "Leo wants to swim, but Sanna does not."
+    - fi: "Illalla heidän täytyy lähteä kotiin."
+      en: "In the evening they have to go home."
+    - fi: "Tuletko sinä mukaan ensi kerralla?"
+      en: "Will you come along next time?"
+
+- id: p01
+  title: {fi: Aamu, en: Morning}
+  level: 2
+  source: own
+  words:
+    - {fi: herätä, en: "to wake up"}
+    - {fi: kello, en: "clock, o'clock"}
+    - {fi: keittää, en: "to boil, to make (coffee)"}
+    - {fi: kahvi, en: "coffee"}
+    - {fi: ikkuna, en: "window"}
+    - {fi: lumi, en: "snow"}
+    - {fi: hitaasti, en: "slowly"}
+    - {fi: katsoa, en: "to look"}
   sentences:
     - fi: Herään kello seitsemän.
       en: I wake up at seven o'clock.
@@ -35,8 +407,20 @@
 
 - id: p02
   title: {fi: Kaupassa, en: At the shop}
-  level: 1
+  level: 2
   source: own
+  words:
+    - {fi: kauppa, en: "shop"}
+    - {fi: iltapäivä, en: "afternoon"}
+    - {fi: ostaa, en: "to buy"}
+    - {fi: leipä, en: "bread"}
+    - {fi: maito, en: "milk"}
+    - {fi: omena, en: "apple"}
+    - {fi: kassa, en: "checkout"}
+    - {fi: jono, en: "queue"}
+    - {fi: maksaa, en: "to pay, to cost"}
+    - {fi: kortti, en: "card"}
+    - {fi: kävellä, en: "to walk"}
   sentences:
     - fi: Menen kauppaan iltapäivällä.
       en: I go to the shop in the afternoon.
@@ -49,8 +433,20 @@
 
 - id: p03
   title: {fi: Ystävä, en: A friend}
-  level: 1
+  level: 2
   source: own
+  words:
+    - {fi: ystävä, en: "friend"}
+    - {fi: nimi, en: "name"}
+    - {fi: asua, en: "to live"}
+    - {fi: opiskella, en: "to study"}
+    - {fi: musiikki, en: "music"}
+    - {fi: tavata, en: "to meet"}
+    - {fi: usein, en: "often"}
+    - {fi: kahvila, en: "café"}
+    - {fi: soittaa, en: "to play, to call"}
+    - {fi: kitara, en: "guitar"}
+    - {fi: paremmin, en: "better"}
   sentences:
     - fi: Minulla on ystävä, jonka nimi on Aino.
       en: I have a friend whose name is Aino.
@@ -63,8 +459,21 @@
 
 - id: p04
   title: {fi: Talvipäivä, en: A winter day}
-  level: 1
+  level: 2
   source: own
+  words:
+    - {fi: tänään, en: "today"}
+    - {fi: kylmä, en: "cold"}
+    - {fi: päivä, en: "day"}
+    - {fi: lämpötila, en: "temperature"}
+    - {fi: aste, en: "degree"}
+    - {fi: pukea, en: "to put on, to dress"}
+    - {fi: paksu, en: "thick"}
+    - {fi: takki, en: "coat"}
+    - {fi: pipo, en: "beanie"}
+    - {fi: talvi, en: "winter"}
+    - {fi: aurinko, en: "sun"}
+    - {fi: laskea, en: "to set, to count"}
   sentences:
     - fi: Tänään on kylmä päivä.
       en: Today is a cold day.
@@ -77,8 +486,20 @@
 
 - id: p05
   title: {fi: Bussilla, en: By bus}
-  level: 1
+  level: 2
   source: own
+  words:
+    - {fi: odottaa, en: "to wait for"}
+    - {fi: bussi, en: "bus"}
+    - {fi: pysäkki, en: "stop"}
+    - {fi: minuutti, en: "minute"}
+    - {fi: myöhässä, en: "late"}
+    - {fi: istua, en: "to sit"}
+    - {fi: kuunnella, en: "to listen to"}
+    - {fi: kaupunki, en: "city"}
+    - {fi: näyttää, en: "to look, to show"}
+    - {fi: kaunis, en: "beautiful"}
+    - {fi: pimeä, en: "dark"}
   sentences:
     - fi: Odotan bussia pysäkillä.
       en: I wait for the bus at the stop.
@@ -91,8 +512,19 @@
 
 - id: p06
   title: {fi: Keitto, en: Soup}
-  level: 1
+  level: 2
   source: own
+  words:
+    - {fi: keitto, en: "soup"}
+    - {fi: pilkkoa, en: "to chop"}
+    - {fi: peruna, en: "potato"}
+    - {fi: porkkana, en: "carrot"}
+    - {fi: sipuli, en: "onion"}
+    - {fi: kiehua, en: "to boil"}
+    - {fi: hiljaa, en: "quietly"}
+    - {fi: liesi, en: "stove"}
+    - {fi: syödä, en: "to eat"}
+    - {fi: kanssa, en: "with"}
   sentences:
     - fi: Teen illalla keittoa.
       en: In the evening I make soup.
@@ -105,8 +537,20 @@
 
 - id: p07
   title: {fi: Kirjasto, en: The library}
-  level: 1
+  level: 2
   source: own
+  words:
+    - {fi: kirjasto, en: "library"}
+    - {fi: lähellä, en: "near"}
+    - {fi: koti, en: "home"}
+    - {fi: lainata, en: "to borrow, to lend"}
+    - {fi: kirja, en: "book"}
+    - {fi: elokuva, en: "film"}
+    - {fi: ilmainen, en: "free of charge"}
+    - {fi: lukea, en: "to read"}
+    - {fi: ilta, en: "evening"}
+    - {fi: vähän, en: "a little"}
+    - {fi: ennen, en: "before"}
   sentences:
     - fi: Kirjasto on lähellä kotiani.
       en: The library is near my home.
@@ -119,8 +563,19 @@
 
 - id: p08
   title: {fi: Sauna, en: The sauna}
-  level: 1
+  level: 2
   source: own
+  words:
+    - {fi: lauantai, en: "Saturday"}
+    - {fi: mennä, en: "to go"}
+    - {fi: lämmin, en: "warm"}
+    - {fi: hiljainen, en: "quiet"}
+    - {fi: heittää, en: "to throw"}
+    - {fi: vesi, en: "water"}
+    - {fi: kiuas, en: "sauna stove"}
+    - {fi: jälkeen, en: "after"}
+    - {fi: juoda, en: "to drink"}
+    - {fi: jutella, en: "to chat"}
   sentences:
     - fi: Lauantaina menemme saunaan.
       en: On Saturday we go to the sauna.
@@ -133,8 +588,20 @@
 
 - id: p09
   title: {fi: Uusi kieli, en: A new language}
-  level: 1
+  level: 2
   source: own
+  words:
+    - {fi: kieli, en: "language"}
+    - {fi: joka, en: "every"}
+    - {fi: sana, en: "word"}
+    - {fi: pitkä, en: "long"}
+    - {fi: ääntäminen, en: "pronunciation"}
+    - {fi: selkeä, en: "clear"}
+    - {fi: joskus, en: "sometimes"}
+    - {fi: ymmärtää, en: "to understand"}
+    - {fi: silloin, en: "then"}
+    - {fi: lause, en: "sentence"}
+    - {fi: uudelleen, en: "again"}
   sentences:
     - fi: Opiskelen suomea joka päivä.
       en: I study Finnish every day.
@@ -147,8 +614,20 @@
 
 - id: p10
   title: {fi: Ilta, en: Evening}
-  level: 1
+  level: 2
   source: own
+  words:
+    - {fi: ilta, en: "evening"}
+    - {fi: rauhallinen, en: "calm"}
+    - {fi: soittaa, en: "to play, to call"}
+    - {fi: kirjoittaa, en: "to write"}
+    - {fi: päiväkirja, en: "diary"}
+    - {fi: ulkona, en: "outside"}
+    - {fi: täysin, en: "completely"}
+    - {fi: pimeä, en: "dark"}
+    - {fi: sammuttaa, en: "to turn off"}
+    - {fi: valo, en: "light"}
+    - {fi: nukkumaan, en: "to sleep (going to bed)"}
   sentences:
     - fi: Ilta on rauhallinen.
       en: The evening is calm.
@@ -158,3 +637,259 @@
       en: Outside it is completely dark.
     - fi: Sammutan valot ja menen nukkumaan.
       en: I turn off the lights and go to sleep.
+
+- id: p11
+  title: {fi: Hotellissa, en: At the hotel}
+  level: 2
+  source: own
+  words:
+    - {fi: matkustaa, en: "to travel"}
+    - {fi: juna, en: "train"}
+    - {fi: rautatieasema, en: "railway station"}
+    - {fi: varaus, en: "reservation"}
+    - {fi: yö, en: "night"}
+    - {fi: viides, en: "fifth"}
+    - {fi: hissi, en: "lift"}
+    - {fi: joten, en: "so"}
+    - {fi: portaat, en: "stairs"}
+    - {fi: näkyä, en: "to be visible"}
+    - {fi: meri, en: "sea"}
+    - {fi: aamiainen, en: "breakfast"}
+    - {fi: onneksi, en: "luckily"}
+  sentences:
+    - fi: "Sanna ja Leo matkustavat junalla Helsinkiin."
+      en: "Sanna and Leo travel to Helsinki by train."
+    - fi: "Hotelli on lähellä rautatieasemaa."
+      en: "The hotel is near the railway station."
+    - fi: "Heillä on varaus kahdeksi yöksi."
+      en: "They have a reservation for two nights."
+    - fi: "Huoneet ovat viidennessä kerroksessa."
+      en: "The rooms are on the fifth floor."
+    - fi: "Hissi ei toimi, joten he kävelevät portaita ylös."
+      en: "The lift does not work, so they walk up the stairs."
+    - fi: "Sannan huoneesta näkyy meri."
+      en: "The sea can be seen from Sanna's room."
+    - fi: "Leon huoneesta näkyy vain parkkipaikka."
+      en: "Only the car park can be seen from Leo's room."
+    - fi: "Aamiainen on onneksi hyvä."
+      en: "Luckily, breakfast is good."
+
+- id: p12
+  title: {fi: Apteekissa, en: At the pharmacy}
+  level: 2
+  source: own
+  words:
+    - {fi: apteekki, en: "pharmacy"}
+    - {fi: yskä, en: "cough"}
+    - {fi: kuume, en: "fever"}
+    - {fi: farmaseutti, en: "pharmacist"}
+    - {fi: kysyä, en: "to ask"}
+    - {fi: tarvita, en: "to need"}
+    - {fi: lääke, en: "medicine"}
+    - {fi: ottaa, en: "to take"}
+    - {fi: levätä, en: "to rest"}
+    - {fi: tuoda, en: "to bring"}
+    - {fi: kuuma, en: "hot"}
+    - {fi: terve, en: "healthy"}
+    - {fi: taas, en: "again"}
+  sentences:
+    - fi: "Leolla on kova yskä ja kuumetta."
+      en: "Leo has a bad cough and a fever."
+    - fi: "Hänen täytyy mennä apteekkiin."
+      en: "He has to go to the pharmacy."
+    - fi: "Farmaseutti kysyy, miten hän voi auttaa."
+      en: "The pharmacist asks how she can help."
+    - fi: "Leo tarvitsee yskänlääkettä."
+      en: "Leo needs cough medicine."
+    - fi: "Tätä lääkettä otetaan kolme kertaa päivässä."
+      en: "This medicine is taken three times a day."
+    - fi: "Leon täytyy myös juoda paljon vettä ja levätä."
+      en: "Leo also has to drink a lot of water and rest."
+    - fi: "Sanna tuo Leolle kuumaa keittoa."
+      en: "Sanna brings Leo hot soup."
+    - fi: "Kolmen päivän päästä Leo on taas terve."
+      en: "Three days later Leo is healthy again."
+
+- id: p13
+  title: {fi: Työhaastattelu, en: The job interview}
+  level: 2
+  source: own
+  words:
+    - {fi: haastattelu, en: "interview"}
+    - {fi: kesätyö, en: "summer job"}
+    - {fi: ilmoitus, en: "notice"}
+    - {fi: täyttää, en: "to fill in"}
+    - {fi: lomake, en: "form"}
+    - {fi: lähettää, en: "to send"}
+    - {fi: sähköposti, en: "email"}
+    - {fi: johtaja, en: "manager"}
+    - {fi: kieli, en: "language"}
+    - {fi: milloin, en: "when"}
+    - {fi: aloittaa, en: "to start"}
+    - {fi: saada, en: "to get, may"}
+    - {fi: paikka, en: "place, job"}
+    - {fi: heti, en: "right away"}
+  sentences:
+    - fi: "Sanna etsii kesätyötä."
+      en: "Sanna is looking for a summer job."
+    - fi: "Hän näkee ilmoituksen kahvilan ikkunassa."
+      en: "She sees a notice in the window of a café."
+    - fi: "Hän täyttää lomakkeen ja lähettää sen sähköpostilla."
+      en: "She fills in a form and sends it by email."
+    - fi: "Maanantaina johtaja soittaa hänelle."
+      en: "On Monday the manager calls her."
+    - fi: "Haastattelussa johtaja kysyy, mitä kieliä Sanna osaa."
+      en: "In the interview the manager asks which languages Sanna knows."
+    - fi: "Sanna puhuu suomea, englantia ja vähän espanjaa."
+      en: "Sanna speaks Finnish, English and a little Spanish."
+    - fi: "Johtaja kysyy, milloin hän voi aloittaa."
+      en: "The manager asks when she can start."
+    - fi: "Sanna saa paikan ja soittaa heti Leolle."
+      en: "Sanna gets the job and calls Leo right away."
+
+- id: p14
+  title: {fi: Kielikurssi, en: The language course}
+  level: 2
+  source: own
+  words:
+    - {fi: kurssi, en: "course"}
+    - {fi: viikko, en: "week"}
+    - {fi: luokka, en: "class"}
+    - {fi: maa, en: "country, land"}
+    - {fi: opettaja, en: "teacher"}
+    - {fi: selvästi, en: "clearly"}
+    - {fi: harjoitella, en: "to practise"}
+    - {fi: keskustelu, en: "conversation"}
+    - {fi: unohtaa, en: "to forget"}
+    - {fi: pari, en: "partner, pair"}
+    - {fi: tauko, en: "break"}
+    - {fi: kaikki, en: "everyone, all"}
+    - {fi: ainoa, en: "only"}
+    - {fi: yhteinen, en: "shared"}
+  sentences:
+    - fi: "Leo käy suomen kurssilla kaksi kertaa viikossa."
+      en: "Leo goes to a Finnish course twice a week."
+    - fi: "Luokassa on kaksitoista opiskelijaa kahdeksasta maasta."
+      en: "In the class there are twelve students from eight countries."
+    - fi: "Opettaja puhuu hitaasti ja selvästi."
+      en: "The teacher speaks slowly and clearly."
+    - fi: "Tänään he harjoittelevat puhelinkeskustelua."
+      en: "Today they practise a phone conversation."
+    - fi: "Leo unohtaa yhden sanan, mutta hänen parinsa auttaa."
+      en: "Leo forgets one word, but his partner helps."
+    - fi: "Tauolla kaikki puhuvat suomea, koska se on heidän ainoa yhteinen kielensä."
+      en: "During the break everyone speaks Finnish, because it is their only shared language."
+    - fi: "Kotona heidän täytyy kirjoittaa sähköposti ystävälle."
+      en: "At home they have to write an email to a friend."
+    - fi: "Leo kirjoittaa Sannalle."
+      en: "Leo writes to Sanna."
+
+- id: p15
+  title: {fi: Ryhmätyö, en: Group work}
+  level: 2
+  source: own
+  words:
+    - {fi: ryhmätyö, en: "group work"}
+    - {fi: valmistaa, en: "to prepare"}
+    - {fi: esitys, en: "presentation"}
+    - {fi: luonto, en: "nature"}
+    - {fi: tieto, en: "information"}
+    - {fi: metsä, en: "forest"}
+    - {fi: piirtää, en: "to draw"}
+    - {fi: kartta, en: "map"}
+    - {fi: valokuva, en: "photo"}
+    - {fi: viimeinen, en: "last"}
+    - {fi: tietokone, en: "computer"}
+    - {fi: seuraava, en: "next"}
+    - {fi: sujua, en: "to go (well)"}
+    - {fi: erityisesti, en: "especially"}
+  sentences:
+    - fi: "Leo tekee ryhmätyötä Annan ja Eeron kanssa."
+      en: "Leo does group work with Anna and Eero."
+    - fi: "Heidän täytyy valmistaa esitys Suomen luonnosta."
+      en: "They have to prepare a presentation about Finnish nature."
+    - fi: "Anna etsii tietoa metsistä."
+      en: "Anna looks for information about forests."
+    - fi: "Eero piirtää kartan, ja Leo ottaa valokuvia."
+      en: "Eero draws a map, and Leo takes photos."
+    - fi: "Viimeisenä iltana tietokone menee rikki."
+      en: "On the last evening the computer breaks."
+    - fi: "Onneksi Annalla on kopio esityksestä."
+      en: "Luckily Anna has a copy of the presentation."
+    - fi: "Seuraavana päivänä kaikki sujuu hyvin."
+      en: "The next day everything goes well."
+    - fi: "Opettaja pitää erityisesti Leon kuvista."
+      en: "The teacher especially likes Leo's pictures."
+
+- id: p16
+  title: {fi: Lompakko, en: The wallet}
+  level: 2
+  source: own
+  words:
+    - {fi: lompakko, en: "wallet"}
+    - {fi: eilen, en: "yesterday"}
+    - {fi: löytää, en: "to find"}
+    - {fi: raha, en: "money"}
+    - {fi: vanha, en: "old"}
+    - {fi: poliisi, en: "police, police officer"}
+    - {fi: poliisiasema, en: "police station"}
+    - {fi: soida, en: "to ring"}
+    - {fi: mies, en: "man"}
+    - {fi: kiittää, en: "to thank"}
+    - {fi: monta, en: "many"}
+    - {fi: kuva, en: "picture"}
+    - {fi: vaimo, en: "wife"}
+    - {fi: nuori, en: "young"}
+  sentences:
+    - fi: "Eilen Sanna löysi lompakon bussista."
+      en: "Yesterday Sanna found a wallet on the bus."
+    - fi: "Lompakossa oli rahaa, kortti ja vanha valokuva."
+      en: "In the wallet there was money, a card and an old photo."
+    - fi: "Hän vei lompakon poliisiasemalle."
+      en: "She took the wallet to the police station."
+    - fi: "Poliisi kysyi, mistä hän löysi sen."
+      en: "The police officer asked where she found it."
+    - fi: "Illalla Sannan puhelin soi."
+      en: "In the evening Sanna's phone rang."
+    - fi: "Vanha mies kiitti Sannaa monta kertaa."
+      en: "An old man thanked Sanna many times."
+    - fi: "Kuvassa oli hänen vaimonsa nuorena."
+      en: "His wife was in the picture when she was young."
+    - fi: "Mies lähetti Sannalle kukkia."
+      en: "The man sent Sanna flowers."
+
+- id: p17
+  title: {fi: Vuosi Suomessa, en: A year in Finland}
+  level: 2
+  source: own
+  words:
+    - {fi: vuosi, en: "year"}
+    - {fi: sitten, en: "ago, then"}
+    - {fi: muuttaa, en: "to move, to change"}
+    - {fi: silloin, en: "then, back then"}
+    - {fi: kiitos, en: "thank you"}
+    - {fi: tuntua, en: "to feel"}
+    - {fi: tutustua, en: "to get to know"}
+    - {fi: suomenkielinen, en: "in Finnish"}
+    - {fi: aikoa, en: "to intend"}
+    - {fi: jäädä, en: "to stay"}
+    - {fi: ensi, en: "next"}
+    - {fi: asunto, en: "flat"}
+    - {fi: oma, en: "own"}
+  sentences:
+    - fi: "Vuosi sitten Leo muutti Suomeen."
+      en: "A year ago Leo moved to Finland."
+    - fi: "Silloin hän osasi vain kaksi sanaa, kiitos ja sauna."
+      en: "Back then he knew only two words, thank you and sauna."
+    - fi: "Talvi tuntui pitkältä ja pimeältä."
+      en: "The winter felt long and dark."
+    - fi: "Sitten hän tutustui naapuriinsa Sannaan."
+      en: "Then he got to know his neighbour Sanna."
+    - fi: "Yhdessä he hiihtivät, uivat ja kävivät torilla."
+      en: "Together they skied, swam and went to the market."
+    - fi: "Nyt Leo lukee suomenkielisiä kirjoja ja pitää talvestakin."
+      en: "Now Leo reads books in Finnish and even likes winter."
+    - fi: "Hän aikoo jäädä Tampereelle."
+      en: "He plans to stay in Tampere."
+    - fi: "Ensi viikolla hän muuttaa uuteen asuntoon, jossa on oma sauna."
+      en: "Next week he is moving to a new flat that has its own sauna."

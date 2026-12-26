@@ -5,7 +5,11 @@
   const view = document.getElementById("view-writing");
   const PROMPTS = ["Describe your morning.", "What did you buy at the shop?", "Tell about a friend. Where do they live?", "What is the weather like today?",
     "How do you get to work or school?",
-    "What do you like to eat?", "What do you like to read or watch?", "What do you do at the weekend?", "Why are you learning Finnish?", "What do you do in the evening?"];
+    "What do you like to eat?", "What do you like to read or watch?", "What do you do at the weekend?", "Why are you learning Finnish?", "What do you do in the evening?",
+    // Level 1 of the path. Progress is saved by position, so add new prompts at the end.
+    "Describe your room.", "What is there near your home?", "Who are you, and where do you live?", "Write three questions for a new neighbour.", "Where are your keys, phone and bag?", "What do you have? What don't you have?",
+    "What can you do? What do you want to learn?", "What do you buy at the market?", "Write three things you don't do.", "What do you like? What don't you like?", "What do you have to do this week?", "What do you want to do in summer?",
+    "Describe a hotel or a trip.", "You have a cold. What do you have to do?", "Which languages do you speak? What work would you like?", "How do you study Finnish?", "Describe a place in nature that you like.", "What did you do yesterday?", "What have you done this year?"];
   L.PROMPTS = PROMPTS;
   let n = L.store.get("prompt", 0) % PROMPTS.length;
   const prompt = el("p", { class: "prompt" }, PROMPTS[n]);

@@ -2,7 +2,7 @@
 
 A static site with no accounts and no running costs:
 
-- **Path:** ten guided steps, each with reading, grammar, writing and speaking tasks that tick themselves off.
+- **Path:** 29 chapters in two courses. Each has new words, then a text that uses them, with grammar, writing and speaking as extra practice.
 - **Assistant:** a ChatGPT sidebar for questions and corrections. Local copy only (see below).
 - **Guide:** how to use it all.
 - **Save:** keeps a checkpoint and downloads a detailed JSON record (answers, texts, lookups, speaking results, no audio).
@@ -75,7 +75,7 @@ Then go to http://localhost:8000. Opening `site\index.html` directly works for r
 ## Adding texts
 
 Add a paragraph to `content/paragraphs.yaml` and run the build again. Keep one English line per Finnish line.
-The ten paragraphs there now are starter texts written for this app; replace them freely.
+The texts there now were written for this app; replace them freely. Level 1 and the last seven chapters have no recorded clips, to keep the repo small.
 
 Tatoeba pairs use the same format plus a `tatoeba:` line with the sentence ids and authors
 (see the comment at the top of the YAML). Tatoeba text is CC BY 2.0 FR, so the build collects

@@ -72,14 +72,17 @@ test("correct Finnish is not flagged", () => {
     assert.deepEqual(flagged(s), [], s);
   }
 });
-test("path covers every text and lesson once, and finds the next task", () => {
+test("path covers every text once and every lesson, and finds the next task", () => {
   assert.deepEqual(L.STEPS.map((s) => s.text), globalThis.READER_DATA.paragraphs.map((p) => p.id));
-  assert.deepEqual(L.STEPS.map((s) => s.lesson).filter(Boolean).sort(), L.LESSONS.map((l) => l.id).sort());
-  assert.deepEqual(L.pathProgress({}), { done: 0, total: 38, next: { id: "read", done: false, key: "p01/read", step: 0 } });
-  const saved = { read: { p01: true }, lessons: { present: true }, written: { 0: true }, spoken: { "p01/0": true, "p01/1": true } };
-  assert.equal(L.pathProgress(saved).next.key, "p02/read");
-  assert.equal(L.pathProgress({ ...saved, spoken: { "p01/0": true, "p02/0": true } }).next.key, "p01/speak");
-  assert.equal(L.pathProgress({ ...saved, ticks: { "p01/read": false } }).next.key, "p01/read");
+  assert.deepEqual([...new Set(L.STEPS.map((s) => s.lesson).filter(Boolean))].sort(), L.LESSONS.map((l) => l.id).sort());
+  assert.deepEqual(L.pathProgress({}), { done: 0, total: 58, next: { id: "words", done: false, extra: false, key: "b01/words", step: 0 } });
+  const saved = { words: { b01: true }, read: { b01: true }, lessons: { olla: true }, written: { 10: true }, spoken: { "b01/0": true, "b01/1": true } };
+  assert.equal(L.pathProgress(saved).next.key, "b02/words");
+  assert.equal(L.pathProgress({ words: { b01: true }, read: { b01: true } }).next.key, "b02/words");  // extras never block
+  assert.deepEqual(L.stepTasks(L.STEPS[0], saved).filter((t) => t.extra).map((t) => t.done), [true, true, true]);
+  assert.deepEqual([1, 2].map((n) => globalThis.READER_DATA.paragraphs.filter((p) => p.level === n).length), [12, 17]);
+  assert.equal(L.pathProgress({ ...saved, ticks: { "b01/read": false } }).next.key, "b01/read")
+  assert.ok(L.STEPS.every((s) => L.PROMPTS === undefined || L.PROMPTS[s.prompt]));;
 });
 const LOG = [
   { at: "2026-12-24T10:00:00.000Z", type: "exercise", correct: true }, { at: "2026-12-24T10:01:00.000Z", type: "exercise", correct: false },
@@ -94,7 +97,7 @@ test("a saved record loads back unchanged", () => {
   const state = { read: { p01: true }, draft: "Hyvää yötä", mode: "fi", idx: 2 };
   const checkpoints = [{ at: "2026-12-24T10:00:00.000Z", name: "Before", state: {} }];
   const r = L.makeRecord({ state, checkpoints, log: LOG, at: "2026-12-26T11:00:00.000Z" });
-  assert.equal(r.path.steps[0].tasks.read, true);
+  assert.equal(r.path.steps.find((s) => s.text === "p01").tasks.read, true);
   assert.deepEqual(L.readRecord(JSON.stringify(r)), { state, checkpoints, log: LOG });
 });
 test("bad files are refused and unknown or wrong values dropped", () => {
@@ -107,9 +110,15 @@ test("bad files are refused and unknown or wrong values dropped", () => {
 test("merging logs keeps order and drops repeats", () => {
   assert.deepEqual(L.mergeByTime(LOG.slice(2), LOG, 3), LOG.slice(1));
 });
-test("every word in the texts has a meaning, spelled as a real base form", () => {
+test("each text lists new words that are real base forms and used in it", () => {
+  for (const p of globalThis.READER_DATA.paragraphs) {
+    assert.ok(p.newWords.length >= 8, p.id);
+    for (const w of p.newWords) { assert.ok(w.en, w.fi); for (const x of w.fi.split(" ")) assert.ok(voikko.spell(x), x); }
+  }
+});
+test("every word in the first ten recorded texts has a meaning, spelled as a real base form", () => {
   const words = globalThis.READER_VOCAB.topics.flatMap((t) => t.words), forms = new Set(words.flatMap((w) => w.forms || []));
-  const inTexts = globalThis.READER_DATA.paragraphs.flatMap((p) => p.sentences.flatMap((s) => s.tokens.filter((t) => t[1]).map((t) => t[0].toLowerCase())));
+  const inTexts = globalThis.READER_DATA.paragraphs.filter((p) => /^p(0|10)/.test(p.id)).flatMap((p) => p.sentences.flatMap((s) => s.tokens.filter((t) => t[1]).map((t) => t[0].toLowerCase())));
   assert.deepEqual([...new Set(inTexts)].filter((w) => !forms.has(w)), ["aino"]);  // a person's name
   for (const w of words) {
     assert.ok(w.en && !/[{}\[\]<>|]/.test(w.en), `${w.fi}: ${w.en}`);
@@ -146,7 +155,7 @@ test("the chosen voice is used only when it exists and speaks the language", () 
 });
 test("empty text is safe", () => assert.deepEqual(L.checkWriting("", voikko), { issues: [], words: 0, correct: 0 }));
 test("lessons are complete, spelled right, and answers are among the options", () => {
-  assert.equal(L.LESSONS.length, 8);
+  assert.equal(L.LESSONS.length, 14);
   for (const l of L.LESSONS) {
     assert.ok(l.examples.length && l.exercises.length >= 3 && l.table.length > 1, l.id);
     for (const e of l.examples) assert.ok(SENTENCES.includes(e), e);

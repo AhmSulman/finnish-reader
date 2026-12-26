@@ -33,6 +33,7 @@
   player.preload = "auto";
   const LANG = { fi: "fi-FI", en: "en-US" };
   let usedFallback = false;
+  const NO_VOICE = "This text has no recording, and this browser has no Finnish voice. Open Lukija in Microsoft Edge to hear it.";
   const SLOW = 0.7;  // speed of the "Slow" buttons
 
   // The Finnish voice, picked on the Home tab. "" means the recorded clips.
@@ -51,7 +52,7 @@
     return new Promise((resolve) => {
       const voice = voiceFor(lang);
       if (!voice) {
-        if (lang === "fi") showNotice("This browser has no Finnish voice, so Finnish can't play in this demo. The Piper audio from build.py fixes that.");
+        if (lang === "fi") showNotice(NO_VOICE);
         return resolve();
       }
       if (!chosen(lang)) usedFallback = true;
@@ -191,7 +192,32 @@
       li.append(btn, fi, mic, en);
       return li;
     }));
+    drawWords(p);
+    checkVoice();
     store.set("idx", state.idx);
+  }
+
+  // The new words, shown before the text.
+  function drawWords(p) {
+    const box = $("new-words"), add = (parent, tag, props) => parent.appendChild(Object.assign(document.createElement(tag), props));
+    box.replaceChildren(); box.hidden = !p.newWords.length;
+    add(box, "summary", { textContent: `New words (${p.newWords.length})` });
+    const list = add(box, "ul", {}), known = () => !!store.get("words", {})[p.id];
+    for (const { fi, en } of p.newWords) {
+      const li = add(list, "li", {});
+      const b = add(li, "button", { className: "try-word", textContent: fi, lang: "fi", onclick: () => { stopAll(); say(DATA.words[fi], fi, "fi", 0.85); } });
+      b.setAttribute("aria-label", "Hear " + fi);
+      add(li, "span", { className: "muted", textContent: en });
+    }
+    const done = add(box, "button", { className: "ghost small", textContent: known() ? "✓ You know these words" : "I know these words" });
+    done.onclick = () => { globalThis.Lukija.note?.("words", p.id); globalThis.Lukija.log?.("words", { text: p.id }); done.textContent = "✓ You know these words"; };
+    box.open = !known();
+  }
+
+  // Some texts have no recording, and some browsers have no Finnish voice.
+  function checkVoice() {
+    if (DATA.paragraphs[state.idx].sentences.some((s) => !s.audio.fi) && !voiceFor("fi")) showNotice(NO_VOICE);
+    else els.notice.hidden = true;
   }
 
   function applyPrefs() {
@@ -258,7 +284,7 @@
     showEn: () => state.showEn, setShowEn(v) { state.showEn = v; applyPrefs(); },
     theme: () => store.get("theme", ""), setTheme(v) { store.set("theme", v); applyTheme(); },
   };
-  if ("speechSynthesis" in window) speechSynthesis.addEventListener?.("voiceschanged", updateSource);
+  if ("speechSynthesis" in window) speechSynthesis.addEventListener?.("voiceschanged", () => { updateSource(); checkVoice(); });
   Object.assign(globalThis.Lukija, { DATA, store, say, stopAll, SLOW, prefs, voicesIn });
   globalThis.Lukija.views = { reader: { show([id]) {
     const i = DATA.paragraphs.findIndex((p) => p.id === id);

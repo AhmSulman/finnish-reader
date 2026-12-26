@@ -11,7 +11,7 @@
   const flags = (v) => isObj(v) && Object.values(v).every((x) => typeof x === "boolean");
   const index = (v) => Number.isInteger(v) && v >= 0;
   const STATE = {
-    read: flags, lessons: flags, spoken: flags, written: flags, ticks: flags,
+    words: flags, read: flags, lessons: flags, spoken: flags, written: flags, ticks: flags,
     draft: (v) => typeof v === "string", recent: (v) => Array.isArray(v) && v.every((x) => typeof x === "string"),
     prompt: index, idx: index, showEn: (v) => typeof v === "boolean",
     vocab: (v) => isObj(v) && Object.values(v).every((c) => isObj(c) && index(c.box) && c.box <= L.MAX_BOX && validTime(c.due)),

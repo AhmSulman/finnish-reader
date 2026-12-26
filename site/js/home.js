@@ -33,7 +33,7 @@
   // Try a sentence, and pick the Finnish voice that reads it.
   const voice = el("div", { class: "voice" });
   function drawVoice() {
-    const s = L.DATA.paragraphs[0].sentences[0], voices = L.voicesIn("fi"), saved = L.prefs.voice();
+    const s = L.DATA.paragraphs.flatMap((p) => p.sentences).find((x) => x.audio.fi) || L.DATA.paragraphs[0].sentences[0], voices = L.voicesIn("fi"), saved = L.prefs.voice();
     const online = voices.some((v) => !v.localService);
     const picker = choice("Finnish voice",
       online ? "Online voices send the text to the browser’s maker to be read aloud."
@@ -60,17 +60,17 @@
   }
 
   function show() {
-    const saved = Object.fromEntries(["read", "lessons", "spoken", "written", "ticks"].map((k) => [k, store.get(k, {})]));
+    const saved = Object.fromEntries(["words", "read", "lessons", "spoken", "written", "ticks"].map((k) => [k, store.get(k, {})]));
     const path = L.pathProgress(saved), cards = Object.values(store.get("vocab", {})), now = Date.now();
     const known = cards.filter((c) => L.wordStatus(c) === "Known").length, due = cards.filter((c) => Date.parse(c.due) <= now).length;
     const all = window.READER_VOCAB.topics.flatMap((t) => t.words), today = L.ofTheDay(all, new Date());
     const next = path.next && L.describeTask(L.STEPS[path.next.step], path.next.id), days = L.summarize(store.get("log", [])).daysActive;
     const tile = ([id, name, tag, text]) => el("li", {}, el("a", { href: "#" + id }, el("span", { class: "tile-top" }, el("span", { class: "tile-name" }, name), el("span", { class: "tag" }, tag)), el("span", { class: "muted small-text" }, text)));
     const explore = [
-      ["Learn", [["path", "Path", count(L.STEPS.length, "step"), "A guided course, one task at a time."],
+      ["Learn", [["path", "Path", count(L.STEPS.length, "chapter"), "New words, then a text that uses them, chapter by chapter."],
         ["reader", "Reader", count(L.DATA.paragraphs.length, "text"), "Short texts where you can hear every word."],
         ["grammar", "Grammar", count(L.LESSONS.length, "lesson"), "Short lessons with exercises."]]],
-      ["Words", [["vocabulary", "Vocabulary", count(new Set(all.map((w) => w.fi)).size, "word"), "Flashcards that come back when you need them."],
+      ["Words", [["vocabulary", "Vocabulary", count(L.allWords().length, "word"), "Flashcards that come back when you need them."],
         ["dictionary", "Dictionary", "Finnish to English", "Look up any word, in any form."]]],
       ["Practise", [["speaking", "Speaking", "Microphone", "Say a sentence and see what was understood."],
         ["writing", "Writing", count(L.PROMPTS.length, "prompt"), "Write Finnish and have it checked."]]]];
@@ -81,7 +81,7 @@
         el("p", { class: "muted" }, "Short everyday texts, with practice for the words, grammar and sentences in them. Free, with no account."),
         el("div", { class: "row" }, el("a", { class: "primary", href: next ? next.href : "#reader" }, next ? (path.done ? "Continue" : "Start learning") : "Read a text"),
           el("a", { class: "ghost", href: "#guide" }, "How it works")),
-        next && el("p", { class: "muted small-text" }, "Next: " + next.text)), scene()),
+        next && el("p", { class: "muted small-text" }, `Next: chapter ${path.next.step + 1}, ${next.text[0].toLowerCase()}${next.text.slice(1)}`)), scene()),
       group("Listen", "Choose your Finnish voice", voice),
       group("Today", "Your day in Finnish", el("ul", { class: "today" },
         el("li", {}, el("span", { class: "muted small-text" }, "Word of the day"), el("strong", { lang: "fi" }, today.fi), el("span", {}, today.en),

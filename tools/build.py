@@ -220,6 +220,7 @@ def build(args: argparse.Namespace) -> None:
             "title": {"fi": p["title"]["fi"], "en": p["title"].get("en", "")},
             "level": p.get("level", 1),
             "source": p.get("source", "own"),
+            "newWords": p.get("words", []),
             "sentences": sents,
         })
 

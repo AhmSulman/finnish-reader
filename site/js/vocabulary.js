@@ -25,12 +25,14 @@
   const formsIn = (p) => new Set(p.sentences.flatMap((s) => s.tokens.filter((t) => t[1]).map((t) => t[0].toLowerCase())));
   const fromTexts = VOCAB.topics.find((t) => t.id === "texts").words;
 
+  // Meanings from the Vocabulary list win over the short ones in a text's new words.
+  L.allWords = () => unique([...L.DATA.paragraphs.flatMap((p) => p.newWords), ...VOCAB.topics.flatMap((t) => t.words)]);
   // Topic list: your words, everything, each text, then the everyday topics.
   function groups() {
-    return [{ id: "all", title: "All words", words: () => unique([...mineList(), ...VOCAB.topics.flatMap((t) => t.words)]) },
+    return [{ id: "all", title: "All words", words: () => unique([...mineList(), ...L.allWords()]) },
       { id: "mine", title: "My words", words: mineList },
       ...L.DATA.paragraphs.map((p) => ({ id: p.id, title: `Text: ${p.title.fi} (${p.title.en})`,
-        words: () => { const f = formsIn(p); return fromTexts.filter((w) => w.forms?.some((x) => f.has(x))); } })),
+        words: () => { const f = formsIn(p), hits = fromTexts.filter((w) => w.forms?.some((x) => f.has(x))); return hits.length > p.newWords.length ? hits : p.newWords; } })),
       ...VOCAB.topics.filter((t) => t.id !== "texts").map((t) => ({ id: t.id, title: t.title, words: () => t.words }))];
   }
   function example(w) {

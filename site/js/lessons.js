@@ -100,5 +100,77 @@
         { q: "on the table (pöytä)", answer: "pöydällä", why: "t weakens to d." },
       ],
     },
+    {
+      id: "plural", title: "One and many",
+      text: ["To talk about several things, add -t to the word. Small sound changes are common before it, such as kukka → kukat and lintu → linnut.",
+        "Tämä (this) becomes nämä (these), and tuo (that) becomes nuo (those). After a number, Finnish doesn't use this -t: \"kaksi kissaa\" is \"two cats\"."],
+      table: [["One", "Many", "Meaning"], ["kissa", "kissat", "cat, cats"], ["kukka", "kukat", "flower, flowers"], ["lapsi", "lapset", "child, children"], ["tämä", "nämä", "this, these"], ["tuo", "nuo", "that, those"]],
+      examples: ["Lapset pelaavat jalkapalloa.", "Linnut laulavat puussa.", "Kissat nukkuvat penkillä."],
+      exercises: [
+        { q: "the cats: kissa → …", answer: "kissat", why: "Add -t." },
+        { q: "the birds: lintu → …", options: ["lintut", "linnut"], answer: "linnut", why: "nt becomes nn before -t." },
+        { q: "these flowers: … kukat", options: ["tämä", "nämä"], answer: "nämä", why: "Several things take nämä." },
+      ],
+    },
+    {
+      id: "questions", title: "Asking questions",
+      text: ["For a yes or no question, add -ko or -kö to the verb and put it first: \"Olet suomalainen\" becomes \"Oletko suomalainen?\"",
+        "To say yes, you can repeat the verb: \"Oletko uusi naapuri?\" \"Olen.\" Question words such as missä come first and don't need -ko."],
+      table: [["Question word", "Meaning"], ["mikä", "what"], ["kuka", "who"], ["missä", "where"], ["mistä", "from where"], ["mihin", "to where"], ["milloin", "when"]],
+      examples: ["Oletko sinä uusi naapuri?", "Anteeksi, asutko sinä täällä?", "Mistä sinä tulet?"],
+      exercises: [
+        { q: "Do you speak Finnish? … sinä suomea? (puhut)", answer: "puhutko", why: "puhut + -ko. The word has u, so -ko and not -kö." },
+        { q: "Where do you live? … sinä asut?", options: ["Mistä", "Missä", "Milloin"], answer: "Missä", why: "missä asks where something is." },
+        { q: "Are you Finnish? … suomalainen?", options: ["Oletko", "Onko", "Olen"], answer: "Oletko", why: "olet (you are) + -ko." },
+      ],
+    },
+    {
+      id: "can", title: "Can, know how, want",
+      text: ["After voida, osata and haluta, the next verb stays in its dictionary form: \"Voin auttaa\" is \"I can help\".",
+        "Voida means you are able to now. Osata means you have learned how."],
+      table: [["Verb", "Meaning", "minä", "sinä"], ["voida", "can", "voin", "voit"], ["osata", "know how to", "osaan", "osaat"], ["haluta", "want to", "haluan", "haluat"], ["saada", "may", "saan", "saat"]],
+      examples: ["Voitko auttaa minua?", "Haluan viedä sen kellariin.", "Osaatko korjata tämän lampun?"],
+      exercises: [
+        { q: "I want to drink coffee. Haluan … kahvia.", options: ["juon", "juoda"], answer: "juoda", why: "Use the dictionary form after haluta." },
+        { q: "I know how to swim. … uida.", options: ["Osaan", "Haluan", "Saan"], answer: "Osaan", why: "Swimming is something you have learned." },
+        { q: "Can you help? … auttaa?", options: ["Voinko", "Voitko"], answer: "Voitko", why: "voit (you can) + -ko." },
+      ],
+    },
+    {
+      id: "like", title: "Liking things: pitää + -sta",
+      text: ["With pitää, the thing you like ends in -sta or -stä: \"Pidän kahvista\" is \"I like coffee\".",
+        "The forms of pitää are pidän, pidät, pitää, pidämme, pidätte, pitävät. To say you don't like something, use en pidä, et pidä, ei pidä."],
+      table: [["Word", "After pitää", "Meaning"], ["musiikki", "musiikista", "music"], ["sää", "säästä", "weather"], ["jalkapallo", "jalkapallosta", "football"], ["hiihtäminen", "hiihtämisestä", "skiing"]],
+      examples: ["Sanna pitää musiikista.", "Hän ei pidä kylmästä säästä.", "Leo pitää jalkapallosta ja ruoanlaitosta."],
+      exercises: [
+        { q: "I like coffee. Pidän … (kahvi)", answer: "kahvista", why: "kahvi has a, so -sta." },
+        { q: "Leo doesn't like tea. Leo ei … teestä.", options: ["pitää", "pidä"], answer: "pidä", why: "After ei, the verb loses its ending." },
+        { q: "I like the weather. … säästä.", options: ["Pidän", "Pitän"], answer: "Pidän", why: "pitää changes t to d: pidän." },
+      ],
+    },
+    {
+      id: "must", title: "Having to: minun täytyy",
+      text: ["For \"must\", the person takes a form like minun or hänen, and täytyy never changes. The next verb stays in its dictionary form.",
+        "For \"don't have to\", use ei tarvitse: \"Minun ei tarvitse maksaa\" is \"I don't have to pay\"."],
+      table: [["Person", "Must", "Don't have to"], ["I", "minun täytyy", "minun ei tarvitse"], ["you", "sinun täytyy", "sinun ei tarvitse"], ["he, she", "hänen täytyy", "hänen ei tarvitse"], ["we", "meidän täytyy", "meidän ei tarvitse"], ["they", "heidän täytyy", "heidän ei tarvitse"]],
+      examples: ["Hänen täytyy herätä kello neljä.", "Leipomossa täytyy pestä kädet.", "Nyt hänen ei tarvitse tehdä mitään."],
+      exercises: [
+        { q: "I must study. … täytyy opiskella.", options: ["Minä", "Minun", "Minulla"], answer: "Minun", why: "täytyy goes with minun." },
+        { q: "She must wake up. Hänen täytyy … .", options: ["herää", "herätä"], answer: "herätä", why: "Use the dictionary form after täytyy." },
+        { q: "We don't have to pay. Meidän ei … maksaa.", options: ["täytyy", "tarvitse"], answer: "tarvitse", why: "\"Don't have to\" is ei tarvitse." },
+      ],
+    },
+    {
+      id: "past", title: "Past tense",
+      text: ["To talk about the past, add -i before the personal ending: asun (I live) becomes asuin (I lived).",
+        "The -i can change the letters around it, such as tulen → tulin and löydän → löysin. Learn the common ones as you meet them."],
+      table: [["Verb", "minä", "hän", "Meaning"], ["asua", "asuin", "asui", "lived"], ["olla", "olin", "oli", "was"], ["tulla", "tulin", "tuli", "came"], ["löytää", "löysin", "löysi", "found"], ["muuttaa", "muutin", "muutti", "moved"]],
+      examples: ["Lompakossa oli rahaa, kortti ja vanha valokuva.", "Vuosi sitten Leo muutti Suomeen.", "Mies lähetti Sannalle kukkia."],
+      exercises: [
+        { q: "I lived in Turku. Minä … Turussa. (asua)", answer: "asuin", why: "asu- + i + n." },
+        { q: "She was at home yesterday. Hän … kotona eilen.", options: ["on", "oli"], answer: "oli", why: "oli is the past of on." },
+        { q: "He came yesterday. Hän … eilen.", options: ["tulee", "tuli"], answer: "tuli", why: "tuli is the past of tulee." },
+      ],
+    },
   ];
 })();

@@ -8,3 +8,7 @@ site/audio/en/
 .vercel/
 .claude/
 .env*
+
+# Books are for reading only, never published
+*.epub
+*.pdf
