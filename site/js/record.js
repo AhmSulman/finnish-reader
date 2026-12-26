@@ -14,6 +14,9 @@
     read: flags, lessons: flags, spoken: flags, written: flags, ticks: flags,
     draft: (v) => typeof v === "string", recent: (v) => Array.isArray(v) && v.every((x) => typeof x === "string"),
     prompt: index, idx: index, showEn: (v) => typeof v === "boolean",
+    vocab: (v) => isObj(v) && Object.values(v).every((c) => isObj(c) && index(c.box) && c.box <= L.MAX_BOX && validTime(c.due)),
+    myWords: (v) => Array.isArray(v) && v.every((w) => isObj(w) && typeof w.fi === "string" && w.fi && typeof w.en === "string"),
+    cardSide: (v) => ["fi", "en"].includes(v),
     mode: (v) => ["fi-en", "en-fi", "fi"].includes(v), strict: (v) => ["relaxed", "normal", "strict"].includes(v),
   };
   L.STATE_KEYS = Object.keys(STATE);
@@ -30,7 +33,7 @@
       firstActivity: log[0]?.at || null, lastActivity: log.at(-1)?.at || null,
       daysActive: new Set(log.map((e) => new Date(e.at).toDateString())).size,
       textsPlayed: of("read").length, wordsLookedUp: new Set(of("lookup").map((e) => String(e.word).toLowerCase())).size,
-      exerciseAnswers: ex.length, exerciseCorrectPercent: pct(ex.filter((e) => e.correct).length, ex.length),
+      cardsReviewed: of("vocabulary").length, cardsKnownPercent: pct(of("vocabulary").filter((e) => e.knew).length, of("vocabulary").length), exerciseAnswers: ex.length, exerciseCorrectPercent: pct(ex.filter((e) => e.correct).length, ex.length),
       writingChecks: wr.length, wordsChecked: sum(wr, "words"), spellingCorrectPercent: pct(sum(wr, "correctWords"), sum(wr, "words")),
       speakingAttempts: sp.length, wordsUnderstoodPercent: pct(sum(sp, "good"), sum(sp, "total")),
       averageConfidencePercent: sure.length ? Math.round((100 * sure.reduce((a, b) => a + b, 0)) / sure.length) : null,
@@ -128,7 +131,7 @@
     const s = L.summarize(getLog()), show = (v) => (v === null ? "–" : v + "%");
     const file = el("input", { type: "file", accept: ".json,application/json", hidden: true, onchange: (e) => { loadFile(e.target.files[0]); e.target.value = ""; } });
     const name = el("input", { type: "text", maxlength: "80", placeholder: "Name this checkpoint (optional)", "aria-label": "Checkpoint name" });
-    const facts = [["Days active", s.daysActive], ["Words looked up", s.wordsLookedUp], ["Exercises correct", show(s.exerciseCorrectPercent)],
+    const facts = [["Days active", s.daysActive], ["Words looked up", s.wordsLookedUp], ["Cards reviewed", s.cardsReviewed], ["Exercises correct", show(s.exerciseCorrectPercent)],
       ["Writing checks", s.writingChecks], ["Spelling correct", show(s.spellingCorrectPercent)], ["Speaking attempts", s.speakingAttempts],
       ["Words understood", show(s.wordsUnderstoodPercent)], ["Average confidence", show(s.averageConfidencePercent)]];
     return el("section", { class: "record-panel" }, el("h2", {}, "Your record"),

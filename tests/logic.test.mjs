@@ -6,6 +6,7 @@ import { Voikko } from "../site/vendor/voikko/dist/index.js";
 import "../site/js/logic.js";
 import "../site/js/lessons.js";
 import "../site/js/path.js";
+import "../site/js/vocabulary.js";
 import "../site/js/record.js";
 
 const L = globalThis.Lukija;
@@ -13,6 +14,7 @@ const L = globalThis.Lukija;
 const voikko = await Voikko.init("fi", { dictionaryPath: new URL("../site/vendor/voikko/dict/", import.meta.url).pathname.replace(/^\/([A-Z]:)/i, "$1") });
 globalThis.window = globalThis;
 (0, eval)(readFileSync(new URL("../site/data.js", import.meta.url), "utf8"));
+(0, eval)(readFileSync(new URL("../site/vocab.js", import.meta.url), "utf8"));
 const SENTENCES = globalThis.READER_DATA.paragraphs.flatMap((p) => p.sentences.map((s) => s.fi));
 const statuses = (r) => r.words.map((w) => w.status).join(" ");
 const flagged = (t) => L.checkWriting(t, voikko).issues.map((i) => t.slice(i.start, i.end));
@@ -104,6 +106,33 @@ test("bad files are refused and unknown or wrong values dropped", () => {
 });
 test("merging logs keeps order and drops repeats", () => {
   assert.deepEqual(L.mergeByTime(LOG.slice(2), LOG, 3), LOG.slice(1));
+});
+test("every word in the texts has a meaning, spelled as a real base form", () => {
+  const words = globalThis.READER_VOCAB.topics.flatMap((t) => t.words), forms = new Set(words.flatMap((w) => w.forms || []));
+  const inTexts = globalThis.READER_DATA.paragraphs.flatMap((p) => p.sentences.flatMap((s) => s.tokens.filter((t) => t[1]).map((t) => t[0].toLowerCase())));
+  assert.deepEqual([...new Set(inTexts)].filter((w) => !forms.has(w)), ["aino"]);  // a person's name
+  for (const w of words) {
+    assert.ok(w.en && !/[{}\[\]<>|]/.test(w.en), `${w.fi}: ${w.en}`);
+    assert.ok(voikko.spell(w.fi), w.fi);
+    assert.ok(globalThis.READER_DATA.words[w.fi.toLowerCase()], w.fi + " has no audio");
+  }
+});
+test("flashcards come back later when known and at once when not", () => {
+  const now = Date.parse("2026-12-26T10:00:00.000Z"), a = L.reviewCard(undefined, true, now);
+  assert.deepEqual(a, { box: 1, due: "2026-12-27T10:00:00.000Z" });
+  assert.deepEqual(L.reviewCard({ box: 5 }, true, now), { box: 5, due: "2027-01-25T10:00:00.000Z" });
+  assert.deepEqual(L.reviewCard({ box: 4 }, false, now), { box: 0, due: "2026-12-26T10:00:00.000Z" });
+  assert.deepEqual([undefined, { box: 0 }, { box: 2 }, { box: 3 }].map(L.wordStatus), ["New", "Learning", "Learning", "Known"]);
+  const W = ["a", "b", "c", "d"].map((fi) => ({ fi }));
+  const saved = { a: { box: 1, due: "2026-12-30T00:00:00Z" }, b: { box: 1, due: "2026-12-25T00:00:00Z" }, c: { box: 0, due: "2026-12-20T00:00:00Z" } };
+  assert.deepEqual(L.pickCards(W, saved, now).map((w) => w.fi), ["c", "b", "d"]);
+  assert.equal(L.pickCards(W, saved, now, 1).length, 1);
+});
+test("saved flashcards survive a reload and broken ones are dropped", () => {
+  const load = (state) => L.readRecord(JSON.stringify({ app: "lukija", version: 1, state })).state;
+  const good = { vocab: { koira: { box: 2, due: "2026-12-27T10:00:00.000Z" } }, myWords: [{ fi: "koira", en: "dog" }], cardSide: "en" };
+  assert.deepEqual(load(good), good);
+  assert.deepEqual(load({ vocab: { koira: { box: 99, due: "x" } }, myWords: [{ fi: 1 }], cardSide: "x" }), {});
 });
 test("empty text is safe", () => assert.deepEqual(L.checkWriting("", voikko), { issues: [], words: 0, correct: 0 }));
 test("lessons are complete, spelled right, and answers are among the options", () => {

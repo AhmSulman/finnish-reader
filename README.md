@@ -3,9 +3,11 @@
 A static site with no accounts and no running costs:
 
 - **Path:** ten guided steps, each with reading, grammar, writing and speaking tasks that tick themselves off.
+- **Guide:** how to use it all.
 - **Save:** keeps a checkpoint and downloads a detailed JSON record (answers, texts, lookups, speaking results, no audio).
   Go back to a checkpoint or load a file at the bottom of the Path tab.
 - **Reader:** point at a word to hear it, click it for its meaning, play sentences in Finnish and English.
+- **Vocabulary:** 290 words by topic and by text, your own words, and flashcards with growing gaps.
 - **Dictionary:** Finnish to English, live from Wiktionary (CC BY-SA 4.0).
 - **Grammar:** eight short lessons with exercises (`site/js/lessons.js`).
 - **Writing:** write to a prompt and check spelling and basic grammar. Runs in the browser with Voikko.
@@ -85,6 +87,15 @@ npx vercel deploy --prod
 
 `site/.vercelignore` keeps the English clips out (see Licences). The Finnish clips ship with the site.
 
+## Adding vocabulary
+
+Add words to `content/vocabulary.txt`, then fetch their meanings from Wiktionary and make the audio:
+
+```powershell
+node tools\build_vocab.mjs
+.\run.bat audio
+```
+
 ## Tests
 
 ```
@@ -93,6 +104,7 @@ node --test "tests/*.test.mjs"
 
 ## Licences
 
+- Vocabulary meanings (`site/vocab.js`): shortened from English Wiktionary, CC BY-SA 4.0.
 - Piper voice `fi_FI-harri-medium`: CC0.
 - Piper voice `en_US-lessac-medium`: its training data is licensed for research only, so `site/audio/en/` isn't
   committed or deployed. The page uses the browser's English voice there instead.

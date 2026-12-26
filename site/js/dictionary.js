@@ -30,6 +30,9 @@
   }
   const offline = (e) => el("p", { class: "notice" }, `Couldn't reach Wiktionary (${e.message}). Check your connection and try again.`);
 
+  // The meaning saved with "Add to my words".
+  const firstMeaning = (r) => (r.base ? r.baseEntries : r.entries)[0].defs[0].replace(/\s*\([^()]*\)/g, "").trim();
+
   let turn = 0;
   async function show(w) {
     const mine = ++turn;
@@ -43,6 +46,7 @@
     if (r.entries.length) nodes.push(el("h2", { lang: "fi" }, r.word, " ", sayButton(r.word)), ...entryNodes(r.entries));
     if (r.base) nodes.push(el("h2", {}, r.entries.length ? "Base form: " : `“${w}” is a form of `, el("span", { lang: "fi" }, r.base), " ", sayButton(r.base)), ...entryNodes(r.baseEntries));
     if (nodes.length) {
+      nodes.splice(1, 0, el("p", {}, L.addWordButton(r.base || r.word, firstMeaning(r))));
       nodes.push(el("p", {}, el("a", { href: "https://en.wiktionary.org/wiki/" + encodeURIComponent(r.base || r.word) + "#Finnish", target: "_blank", rel: "noopener" }, "Full entry on Wiktionary")));
       L.store.set("recent", [r.word, ...L.store.get("recent", []).filter((x) => x !== r.word)].slice(0, 24));
       renderRecent();
@@ -70,7 +74,8 @@
     if (form) lines.push(el("p", { class: "muted" }, form.defs[0]));
     else if (r.base) lines.push(el("p", { class: "muted" }, "form of " + r.base));
     for (const e of [...r.entries.filter((x) => !x.base), ...r.baseEntries].slice(0, 3)) lines.push(el("p", {}, el("em", {}, e.pos + ": "), e.defs.slice(0, 2).join("; ")));
-    if (!lines.length) lines.push(el("p", {}, "No entry found."));
+    if (lines.length) lines.push(el("p", {}, L.addWordButton(r.base || r.word, firstMeaning(r))));
+    else lines.push(el("p", {}, "No entry found."));
     fill(...lines, el("a", { href: "#dictionary/" + encodeURIComponent(w) }, "More in the dictionary"));
   };
 

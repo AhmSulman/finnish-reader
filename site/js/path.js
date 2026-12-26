@@ -45,7 +45,8 @@
     const saved = load(), { done, total, next } = L.pathProgress(saved);
     const steps = L.STEPS.filter((s) => L.DATA.paragraphs.some((p) => p.id === s.text));
     const go = next && describe(L.STEPS[next.step], next.id);
-    view.replaceChildren(el("h1", { class: "title" }, "Your path"), el("p", { class: "title-en" }, "Ten steps from your first text to speaking"),
+    view.replaceChildren(...[el("h1", { class: "title" }, "Your path"), el("p", { class: "title-en" }, "Ten steps from your first text to speaking"),
+      !done && el("p", {}, "New here? ", el("a", { href: "#guide" }, "Read the short guide"), "."),
       el("progress", { max: total, value: done, "aria-label": "Path progress" }), el("p", { class: "muted" }, `${done} of ${total} tasks done`),
       go ? el("p", {}, el("a", { class: "primary next", href: go.href }, (done ? "Continue: " : "Start: ") + go.text)) : el("p", { class: "notice" }, "Hienoa! You finished the whole path."),
       el("ol", { class: "steps" }, steps.map((step) => {
@@ -60,7 +61,7 @@
             return el("li", {}, box, el("div", {}, el("a", { href: d.href }, d.text), el("div", { class: "muted small-text" }, d.hint)));
           }))));
       })), el("p", { class: "hint" }, "Tasks tick themselves off as you do them. You can also tick or untick them yourself, and do the steps in any order. Progress is saved in this browser."),
-      L.recordPanel());
+      L.recordPanel()].filter(Boolean));
   }
   L.views = { ...L.views, path: { show } };
 })();

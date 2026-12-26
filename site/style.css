@@ -118,7 +118,7 @@ a.primary { display: inline-block; color: var(--accent-ink); text-decoration: no
 /* ---------------------------------------------------------------- scroll bars */
 /* Always visible, and matched to the light or dark colours. */
 :root { --thumb: light-dark(#a9a59b, #565c66); --thumb-on: light-dark(#7d7a72, #7b8390); }
-html { overflow-y: scroll; }
+html { overflow-y: scroll; overscroll-behavior-x: none; }  /* no browser Back on top of our own swipe */
 ::-webkit-scrollbar { width: 14px; height: 10px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--thumb); border: 3px solid var(--bg); border-radius: 999px; }
@@ -138,13 +138,14 @@ body { min-height: 100dvh; }
 .reader > .seg { margin-top: 10px; }
 
 /* Phones and tablets: logo, text picker and Save on one row, the full menu below. */
-@media (max-width: 1100px) {
+@media (max-width: 1400px) {
   .bar { padding: 8px 12px 0; gap: 6px 10px; }
   .brand .sub { display: none; }
   .nav { flex: 1; justify-content: center; } .nav select { flex: 1; max-width: 340px; }
   #save { margin-left: auto; }
-  .tabs { order: 1; flex: 1 0 100%; padding-bottom: 4px; gap: 0; }
-  .tabs a { flex: 1 0 auto; text-align: center; padding: 10px 3px; font-size: clamp(13px, 3.6vw, 16px); }
+  .menu { order: 1; flex: 1 0 100%; }
+  .tabs { padding-bottom: 4px; }
+  .tabs a { flex: 1 0 auto; text-align: center; padding: 10px 11px; font-size: 16px; }
 }
 @media (max-width: 560px) {
   .reader { padding: 20px 14px 32px; }
@@ -171,3 +172,19 @@ body { min-height: 100dvh; }
 /* Large monitors: make everything bigger instead of leaving a narrow strip. */
 @media (min-width: 1800px) { .reader, .bar, .foot, .word-card, .toast { zoom: 1.2; } }
 @media (min-width: 2400px) { .reader, .bar, .foot, .word-card, .toast { zoom: 1.45; } }
+
+/* ---------------------------------------------------------------- menu, vocabulary, guide */
+.menu { display: flex; align-items: center; gap: 2px; }
+@media (min-width: 1401px) { .menu { flex: 1; } }
+.menu-arrow { flex: none; width: 34px; height: 40px; border: 0; border-radius: 8px; background: var(--word); color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
+.menu-arrow:disabled { opacity: .3; cursor: default; }
+.tabs { overscroll-behavior-x: contain; user-select: none; }
+.words { list-style: none; padding: 0; }
+.words li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+.words li > div { flex: 1; overflow-wrap: anywhere; } .words a { font-size: 19px; } .words .tag { flex: none; }
+.no-say { flex: none; width: 30px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin: 12px 0 18px; min-height: 260px; }
+.card .fi.big { margin: 6px 0 18px; } .card .say { vertical-align: middle; }
+button:disabled { opacity: .55; cursor: default; }
+#view-guide li { margin: 6px 0; }
+@media (pointer: coarse) { .no-say { width: 44px; } }

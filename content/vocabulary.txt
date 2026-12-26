@@ -1,0 +1,322 @@
+# Words for the Vocabulary tab. After editing, run: node tools/build_vocab.mjs
+# Meanings are fetched from English Wiktionary (CC BY-SA 4.0).
+#
+# == id | Title        starts a topic
+# word POS forms...    POS picks the right Wiktionary entry; forms are how the texts spell it
+# word POS = meaning   uses this meaning instead of Wiktionary's
+
+== texts | From your texts
+herätä verb herään = to wake up
+kello noun kello = clock; o'clock
+seitsemän numeral seitsemän
+keittää verb keitän = to boil; to make (coffee, soup)
+ensin adverb ensin
+kahvi noun kahvia kahvin
+ikkuna noun ikkunan
+takana postposition takana
+sataa verb sataa = to rain, to snow
+lumi noun lunta
+juoda verb juon juomme
+hitaasti adverb hitaasti
+ja conjunction ja
+katsoa verb katson = to look, to watch
+ulos adverb ulos
+mennä verb menen menemme
+kauppa noun kauppaan = shop, store
+iltapäivä noun iltapäivällä
+ostaa verb ostan
+leipä noun leipää leivän = bread
+maito noun maitoa
+omena noun omenoita
+kassa noun kassalla = checkout, cash desk
+olla verb on ovat
+pitkä adjective pitkä pitkiä
+jono noun jono
+maksaa verb maksan = to pay; to cost
+kortti noun kortilla
+kävellä verb kävelen
+koti noun kotiin kotiani
+minä pronoun minulla minä
+ystävä noun ystävä
+joka pronoun jonka joka = who, which, that; every
+nimi noun nimi
+hän pronoun hän = he, she
+asua verb asuu
+Turku name turussa = Turku (a city in Finland)
+opiskella verb opiskelee opiskelen
+musiikki noun musiikkia
+me pronoun me
+tavata verb tapaamme
+usein adverb usein
+kahvila noun kahvilassa
+soittaa verb soittaa soitan = to play (an instrument); to call
+kitara noun kitaraa
+paremmin adverb paremmin
+kuin conjunction kuin = than, as
+tänään adverb tänään
+kylmä adjective kylmä kylmää
+päivä noun päivä
+lämpötila noun lämpötila
+miinus noun miinus
+kymmenen numeral kymmenen
+aste noun astetta = degree
+pukea verb puen
+päälle postposition päälleni = on, onto
+paksu adjective paksun
+takki noun takin
+pipo noun pipon = beanie, knit cap
+talvi noun talvella
+aurinko noun aurinko = the sun
+laskea verb laskee = to go down, to set (sun); to count
+jo adverb jo
+kolme numeral kolme
+odottaa verb odotan = to wait, to expect
+bussi noun bussia bussi
+pysäkki noun pysäkillä
+viisi numeral viisi
+minuutti noun minuuttia
+myöhässä adverb myöhässä
+istua verb istun
+viereen postposition viereen
+kuunnella verb kuuntelen
+kaupunki noun kaupunki
+näyttää verb näyttää = to look, to seem; to show
+kaunis adjective kauniilta
+pimeä adjective pimeässä pimeää
+tehdä verb teen
+ilta noun illalla ilta
+keitto noun keittoa keitto
+pilkkoa verb pilkon
+peruna noun perunat = potato
+porkkana noun porkkanat
+sipuli noun sipulin = onion
+kiehua verb kiehuu = to boil, to simmer
+hiljaa adverb hiljaa
+liesi noun liedellä
+syödä verb syön
+se pronoun sen
+kanssa postposition kanssa
+kirjasto noun kirjasto kirjastot
+lähellä postposition lähellä
+lainata verb lainaan = to borrow; to lend
+sieltä adverb sieltä
+kirja noun kirjoja
+elokuva noun elokuvia
+Suomi name suomessa = Finland
+ilmainen adjective ilmaisia
+lukea verb luen
+vähän adverb vähän = a little
+ennen preposition ennen
+nukkumaanmeno noun nukkumaanmenoa
+lauantai noun lauantaina
+sauna noun saunaan sauna
+lämmin adjective lämmin
+hiljainen adjective hiljainen
+heittää verb heitän
+vesi noun vettä
+kiuas noun kiukaalle = sauna stove
+jälkeen postposition jälkeen
+jutella verb juttelemme
+suomi noun suomea
+sana noun sanat
+mutta conjunction mutta
+ääntäminen noun ääntäminen = pronunciation
+selkeä adjective selkeää
+joskus adverb joskus
+ei verb en = no, not
+ymmärtää verb ymmärrä
+mikään pronoun mitään = any, anything; nothing (with a negative)
+silloin adverb silloin
+lause noun lauseen = sentence
+uudelleen adverb uudelleen
+rauhallinen adjective rauhallinen
+kirjoittaa verb kirjoitan
+päiväkirja noun päiväkirjaa
+ulkona adverb ulkona = outside
+täysin adverb täysin
+sammuttaa verb sammutan = to turn off, to put out
+valo noun valot = light
+nukkua verb nukkumaan
+
+== greetings | Greetings and basics
+hei interjection
+moi interjection
+huomenta interjection
+kiitos interjection
+anteeksi interjection
+näkemiin interjection
+kyllä adverb = yes
+ehkä adverb
+nyt adverb
+täällä adverb
+kuka pronoun
+mikä pronoun = what, which
+missä adverb
+milloin adverb
+miksi adverb
+
+== people | Family and people
+äiti noun
+isä noun
+veli noun
+sisko noun
+lapsi noun
+poika noun
+tyttö noun
+mies noun
+nainen noun
+vaimo noun
+perhe noun
+naapuri noun
+opettaja noun
+lääkäri noun
+
+== food | Food and drink
+ruoka noun
+aamiainen noun
+lounas noun = lunch
+juusto noun
+kala noun
+liha noun = meat
+kana noun
+muna noun
+riisi noun = rice
+voi noun
+suola noun
+sokeri noun
+tee noun
+mehu noun
+marja noun
+mustikka noun = bilberry, blueberry
+
+== home | At home
+talo noun
+asunto noun = home, flat, apartment
+keittiö noun
+huone noun
+ovi noun
+pöytä noun
+tuoli noun
+sänky noun
+lamppu noun
+avain noun
+puhelin noun
+koira noun
+kissa noun
+
+== body | Body and health
+käsi noun = hand, arm
+jalka noun = foot, leg
+silmä noun
+korva noun
+suu noun
+nenä noun
+selkä noun
+sydän noun
+sairas adjective
+terve adjective
+väsynyt adjective
+
+== time | Days and time
+maanantai noun
+tiistai noun
+keskiviikko noun
+torstai noun
+perjantai noun
+sunnuntai noun
+aamu noun
+yö noun
+viikko noun
+kuukausi noun
+vuosi noun
+huomenna adverb
+eilen adverb
+kesä noun
+kevät noun
+syksy noun
+
+== numbers | Numbers
+nolla numeral
+yksi numeral
+kaksi numeral
+neljä numeral
+kuusi numeral
+kahdeksan numeral
+yhdeksän numeral
+kaksikymmentä numeral
+sata numeral
+tuhat numeral
+
+== colours | Colours
+punainen adjective
+sininen adjective
+vihreä adjective
+keltainen adjective
+musta adjective
+valkoinen adjective
+harmaa adjective
+ruskea adjective
+
+== nature | Weather and nature
+sää noun
+sade noun = rain
+tuuli noun
+pilvi noun
+taivas noun
+metsä noun
+järvi noun
+meri noun
+puu noun
+kukka noun
+lintu noun
+jää noun
+
+== travel | Getting around
+juna noun
+auto noun
+lentokone noun
+asema noun = station
+lippu noun = ticket; flag
+matka noun
+katu noun
+silta noun
+hotelli noun
+oikea adjective = right, correct; right (not left)
+vasen adjective
+lähellä adverb
+kaukana adverb
+
+== verbs | Everyday verbs
+puhua verb
+sanoa verb
+tulla verb
+antaa verb = to give
+ottaa verb
+nähdä verb
+kuulla verb
+tietää verb
+haluta verb
+voida verb = can, to be able to
+täytyä verb
+oppia verb
+auttaa verb
+avata verb
+sulkea verb
+matkustaa verb
+rakastaa verb
+
+== adjectives | Describing things
+hyvä adjective
+huono adjective
+iso adjective
+pieni adjective
+uusi adjective
+vanha adjective
+nuori adjective
+nopea adjective
+hidas adjective
+kuuma adjective
+halpa adjective
+kallis adjective
+helppo adjective
+vaikea adjective

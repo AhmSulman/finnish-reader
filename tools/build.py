@@ -79,6 +79,14 @@ def load_content(path: Path) -> list[dict]:
     return data
 
 
+def vocabulary_words() -> list[str]:
+    path = ROOT / "content" / "vocabulary.txt"
+    if not path.exists():
+        return []
+    lines = (line.strip() for line in path.read_text(encoding="utf-8").splitlines())
+    return [line.split()[0] for line in lines if line and not line.startswith(("#", "=="))]
+
+
 def tokenize(text: str) -> list[list]:
     """Split a sentence into [text, is_word] pieces, keeping spaces and punctuation."""
     out: list[list] = []
@@ -214,6 +222,12 @@ def build(args: argparse.Namespace) -> None:
             "source": p.get("source", "own"),
             "sentences": sents,
         })
+
+    # Words from the Vocabulary tab get a clip too (see content/vocabulary.txt).
+    for word in vocabulary_words():
+        k = word_key(word)
+        if k not in words:
+            words[k] = clip("fi", "w", k)
 
     data = {
         "version": 1,
