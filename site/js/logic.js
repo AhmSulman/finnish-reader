@@ -208,4 +208,25 @@
   }
 
   Object.assign(L, { stripHtml, parseDefinitions, words, fold, compareSpeech, bestAttempt, confidenceLabel, agreementIssues, checkWriting });
+
+  // "fi" must not match "fil" (Filipino).
+  L.speaks = (voice, lang) => voice.lang.toLowerCase().split(/[-_]/)[0] === lang;
+  // "Microsoft Noora Online (Natural) - Finnish (Finland)" -> "Noora (Microsoft, online)"
+  L.voiceLabel = (v) => {
+    const ms = v.name.startsWith("Microsoft "), name = v.name.replace(/^Microsoft /, "").replace(/ Online\b.*| - .*/, "");
+    const notes = [ms && "Microsoft", !v.localService && "online"].filter(Boolean).join(", ");
+    return name + (notes ? ` (${notes})` : "");
+  };
+  // Greeting for the hour, and the matching sky on the Home tab.
+  L.greeting = (hour) => hour >= 5 && hour < 10 ? { fi: "Hyvää huomenta!", en: "Good morning!", sky: "morning" }
+    : hour >= 10 && hour < 17 ? { fi: "Hyvää päivää!", en: "Good day!", sky: "day" }
+    : { fi: "Hyvää iltaa!", en: "Good evening!", sky: hour >= 17 && hour < 21 ? "evening" : "night" };
+  // The same item all day, a different one tomorrow.
+  L.ofTheDay = (items, date) => items[Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 864e5) % items.length];
+  // The voice the user chose if this device has it, or else the best match for the language.
+  L.pickVoice = (voices, lang, wanted) => {
+    const able = voices.filter((v) => L.speaks(v, lang.slice(0, 2)));
+    return able.find((v) => wanted && v.voiceURI === wanted)
+      || able.find((v) => v.lang.toLowerCase().replace("_", "-") === lang.toLowerCase()) || able[0] || null;
+  };
 })();

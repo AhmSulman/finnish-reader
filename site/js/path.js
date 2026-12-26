@@ -31,7 +31,7 @@
   const load = () => Object.fromEntries(KINDS.map((k) => [k, L.store.get(k, {})]));
   L.note = (kind, key) => L.store.set(kind, { ...L.store.get(kind, {}), [key]: true });
 
-  function describe(step, id) {
+  const describe = L.describeTask = (step, id) => {
     const p = L.DATA.paragraphs.find((x) => x.id === step.text);
     return {
       read: { href: "#reader/" + step.text, text: `Read and listen to “${p.title.fi}”`, hint: "Play the whole paragraph" },
@@ -39,7 +39,7 @@
       write: { href: "#writing/" + step.prompt, text: "Write: " + L.PROMPTS[step.prompt], hint: `Write at least ${WRITE_WORDS} words and press Check` },
       speak: { href: `#speaking/${step.text}/0`, text: "Say sentences from the text", hint: `Record ${SPEAK_GOAL} different sentences` },
     }[id];
-  }
+  };
 
   function show() {
     const saved = load(), { done, total, next } = L.pathProgress(saved);

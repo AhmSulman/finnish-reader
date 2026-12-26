@@ -134,6 +134,16 @@ test("saved flashcards survive a reload and broken ones are dropped", () => {
   assert.deepEqual(load(good), good);
   assert.deepEqual(load({ vocab: { koira: { box: 99, due: "x" } }, myWords: [{ fi: 1 }], cardSide: "x" }), {});
 });
+test("the chosen voice is used only when it exists and speaks the language", () => {
+  const v = (voiceURI, lang) => ({ voiceURI, lang }), all = [v("us", "en-US"), v("noora", "fi-FI"), v("selma", "fi_FI"), v("gb", "en-GB")];
+  assert.equal(L.pickVoice(all, "fi-FI", "selma").voiceURI, "selma");
+  assert.equal(L.pickVoice(all, "fi-FI", "").voiceURI, "noora");
+  assert.equal(L.pickVoice(all, "fi-FI", "gone").voiceURI, "noora");
+  assert.equal(L.pickVoice(all, "fi-FI", "gb").voiceURI, "noora");
+  assert.equal(L.pickVoice([v("gb", "en-GB")], "en-US", "").voiceURI, "gb");
+  assert.equal(L.pickVoice([], "fi-FI", "noora"), null);
+  assert.equal(L.pickVoice([v("angelo", "fil-PH")], "fi-FI", "angelo"), null);  // Filipino
+});
 test("empty text is safe", () => assert.deepEqual(L.checkWriting("", voikko), { issues: [], words: 0, correct: 0 }));
 test("lessons are complete, spelled right, and answers are among the options", () => {
   assert.equal(L.LESSONS.length, 8);
@@ -145,4 +155,14 @@ test("lessons are complete, spelled right, and answers are among the options", (
       for (const w of x.answer.match(/\p{L}+/gu)) assert.ok(voikko.spell(w), w);
     }
   }
+});
+
+test("voice labels, greetings and the word of the day", () => {
+  assert.equal(L.voiceLabel({ name: "Microsoft Noora Online (Natural) - Finnish (Finland)", localService: false }), "Noora (Microsoft, online)");
+  assert.equal(L.voiceLabel({ name: "Microsoft Heidi - Finnish (Finland)", localService: true }), "Heidi (Microsoft)");
+  assert.equal(L.voiceLabel({ name: "Satu", localService: true }), "Satu");
+  assert.deepEqual([4, 5, 9, 10, 16, 17, 20, 21, 0].map((h) => L.greeting(h).sky), ["night", "morning", "morning", "day", "day", "evening", "evening", "night", "night"]);
+  const items = ["a", "b", "c"], day = (d, h) => L.ofTheDay(items, new Date(2026, 11, d, h));
+  assert.equal(day(26, 0), day(26, 23));
+  assert.notEqual(day(26, 12), day(27, 12));
 });

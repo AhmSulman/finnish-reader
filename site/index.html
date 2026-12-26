@@ -9,10 +9,11 @@
 </head>
 <body>
 <header class="bar">
-  <div class="brand">Lukija <span class="sub">Finnish reader</span></div>
+  <a class="brand" href="#home">Lukija <span class="sub">Finnish reader</span></a>
   <div class="menu">
   <button id="menu-left" class="menu-arrow" aria-label="Slide the menu left" tabindex="-1" hidden>‹</button>
   <nav class="tabs" aria-label="Main menu">
+    <a href="#home" data-tab="home">Home</a>
     <a href="#path" data-tab="path">Path</a>
     <a href="#reader" data-tab="reader">Reader</a>
     <a href="#vocabulary" data-tab="vocabulary">Vocabulary</a>
@@ -33,7 +34,8 @@
   <button id="save" class="ghost" title="Save a checkpoint and download your record as JSON">Save</button>
 </header>
 
-<main id="reader" class="reader">
+<main id="view-home" class="reader" hidden></main>
+<main id="reader" class="reader" hidden>
   <h1 id="title" class="title"></h1>
   <p id="title-en" class="title-en"></p>
 
@@ -85,6 +87,7 @@
 <script src="js/speaking.js"></script>
 <script src="js/path.js"></script>
 <script src="js/record.js"></script>
+<script src="js/home.js"></script>
 <script src="js/menu.js"></script>
 <script src="js/scroll.js"></script>
 <script src="js/router.js"></script>

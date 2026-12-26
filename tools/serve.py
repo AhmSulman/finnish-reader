@@ -2,7 +2,7 @@
 
 Python's own `http.server` command refuses connections when a page asks for many files
 at once (its queue holds 5), which can leave scripts or audio clips missing.
-Also answers /api/chatgpt/* and /auth/callback for the assistant (see chatgpt.py).
+Also answers the assistant: /api/local/* (localai.py), /api/chatgpt/* and /auth/callback (chatgpt.py).
 """
 import functools
 import json
@@ -12,6 +12,7 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlsplit
 
 from chatgpt import ChatGPT, ChatGPTError
+from localai import LocalAI
 
 SITE = Path(__file__).resolve().parent.parent / "site"
 
@@ -19,9 +20,10 @@ SITE = Path(__file__).resolve().parent.parent / "site"
 class Server(ThreadingHTTPServer):
     request_queue_size = 128
 
-    def __init__(self, address, handler, chatgpt=None):
+    def __init__(self, address, handler, chatgpt=None, local=None):
         super().__init__(address, handler)
         self.chatgpt = chatgpt or ChatGPT()
+        self.local = local or LocalAI()
 
 
 def clean_messages(value):
@@ -88,11 +90,18 @@ class Handler(SimpleHTTPRequestHandler):
         self.api(urlsplit(self.path).path, body)
 
     def api(self, path, body):
-        gpt, action = self.server.chatgpt, (self.command, path.removeprefix("/api/chatgpt/"))
+        gpt, local, action = self.server.chatgpt, self.server.local, (self.command, path.removeprefix("/api/chatgpt/"))
         if not self.from_our_page(body is not None):
             return self.reply({"error": "forbidden"}, 403)
         try:
-            if action == ("GET", "status"):
+            if action == ("GET", "/api/local/status"):
+                self.reply(local.status())
+            elif action == ("POST", "/api/local/start"):
+                local.start()
+                self.reply(local.status())
+            elif action == ("POST", "/api/local/chat"):
+                self.stream(local.chat(clean_messages(body.get("messages"))))
+            elif action == ("GET", "status"):
                 self.reply(gpt.status())
             elif action == ("GET", "models"):
                 self.reply({"models": gpt.models()})

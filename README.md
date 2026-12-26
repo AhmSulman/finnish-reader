@@ -8,6 +8,9 @@ A static site with no accounts and no running costs:
 - **Save:** keeps a checkpoint and downloads a detailed JSON record (answers, texts, lookups, speaking results, no audio).
   Go back to a checkpoint or load a file at the bottom of the Path tab.
 - **Reader:** point at a word to hear it, click it for its meaning, play sentences in Finnish and English.
+- **Home:** a Finnish voice picker, a word of the day, your progress, an overview, and reading settings.
+- **Voices:** recorded Piper clips, or the voices your browser offers. Edge has Microsoft's Finnish voices, used through the standard
+  Web Speech API. Don't use `edge-tts` or save those voices as files: Microsoft gives no licence for that.
 - **Vocabulary:** 290 words by topic and by text, your own words, and flashcards with growing gaps.
 - **Dictionary:** Finnish to English, live from Wiktionary (CC BY-SA 4.0).
 - **Grammar:** eight short lessons with exercises (`site/js/lessons.js`).
@@ -108,6 +111,11 @@ Uses OpenAI's Sign in with ChatGPT: OAuth with PKCE and OpenID Connect, with no 
 - On the website, **Continue with ChatGPT** opens a `lukija:` link, which starts `Lukija.bat`. The file registers that link for your Windows
   account each time it runs, so run it once more if you move the folder. To remove the link: `reg delete HKCU\Software\Classes\lukija /f`.
 - Test it with `.venv\Scripts\python tests\test_chatgpt.py`.
+
+## Free assistant (Poro 2)
+
+`run.bat assistant` installs LM Studio and downloads Poro 2 8B, a Finnish-trained model (about 6 GB in all). It runs on your computer only,
+with no account. New: the setup hasn't been tried with the real model yet. Test it with `.venv\Scripts\python tests\test_localai.py`.
 
 ## Tests
 

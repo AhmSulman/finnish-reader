@@ -1,6 +1,7 @@
 @echo off
 rem Lukija: set up the venv, install requirements, serve the site.
 rem   run.bat          serve the site at http://localhost:8000
+rem   run.bat assistant  also install LM Studio and the Poro 2 model (about 6 GB)
 rem   run.bat audio    also download the Piper voices and render missing clips
 setlocal
 cd /d "%~dp0"
@@ -24,6 +25,7 @@ py -%PYVER% -m venv .venv || goto fail
 echo Checking requirements...
 "%PY%" -m pip install -q --disable-pip-version-check -r tools\requirements.txt || goto fail
 
+if /i "%~1"=="assistant" ("%PY%" tools\get_assistant.py || goto fail)
 if /i not "%~1"=="audio" goto serve
 where ffmpeg >nul 2>&1
 if errorlevel 1 (

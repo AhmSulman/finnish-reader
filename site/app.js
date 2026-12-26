@@ -35,13 +35,16 @@
   let usedFallback = false;
   const SLOW = 0.7;  // speed of the "Slow" buttons
 
-  function voiceFor(lang) {
-    if (!("speechSynthesis" in window)) return null;
-    const want = LANG[lang].toLowerCase();
-    const voices = speechSynthesis.getVoices();
-    return voices.find((v) => v.lang.toLowerCase() === want)
-        || voices.find((v) => v.lang.toLowerCase().startsWith(lang)) || null;
-  }
+  // The Finnish voice, picked on the Home tab. "" means the recorded clips.
+  const voices = () => ("speechSynthesis" in window ? speechSynthesis.getVoices() : []);
+  const voicesIn = (lang) => voices().filter((v) => globalThis.Lukija.speaks(v, lang)).sort((a, b) => a.name.localeCompare(b.name));
+  // Until one is picked, use a Microsoft voice where there is one: the recorded clips are unclear on some single words.
+  const wanted = (lang) => lang !== "fi" ? ""
+    : store.get("voice-fi", null) ?? voicesIn("fi").find((v) => v.name.startsWith("Microsoft"))?.voiceURI ?? "";
+  let silent = "";  // a chosen voice that didn't start, so clips are used until the page reloads
+  const pace = () => { const s = Number(store.get("speed", 1)); return s >= 0.5 && s <= 1.5 ? s : 1; };
+  const voiceFor = (lang) => globalThis.Lukija.pickVoice(voices(), LANG[lang], wanted(lang));
+  const chosen = (lang) => !!wanted(lang) && wanted(lang) !== silent && voices().some((v) => v.voiceURI === wanted(lang));
 
   function speak(text, lang, rate = 1) {
     return new Promise((resolve) => {
@@ -50,11 +53,22 @@
         if (lang === "fi") showNotice("This browser has no Finnish voice, so Finnish can't play in this demo. The Piper audio from build.py fixes that.");
         return resolve();
       }
-      usedFallback = true;
+      if (!chosen(lang)) usedFallback = true;
       updateSource();
       const u = new SpeechSynthesisUtterance(text);
-      u.voice = voice; u.lang = voice.lang; u.rate = rate;
-      u.onend = u.onerror = () => resolve();
+      u.voice = voice; u.lang = voice.lang; u.rate = rate * pace();
+      // Resolves to false when the voice never started, so a clip can play instead.
+      const run = state.run;
+      const wait = setTimeout(() => {
+        if (run !== state.run) return resolve(true);
+        silent = voice.voiceURI;
+        speechSynthesis.cancel();
+        updateSource();
+        resolve(false);
+      }, 9000);  // online voices can take 5 s to start on a busy connection
+      u.onstart = () => clearTimeout(wait);
+      u.onend = () => { clearTimeout(wait); resolve(true); };
+      u.onerror = (e) => { clearTimeout(wait); resolve(run !== state.run || ["interrupted", "canceled"].includes(e.error)); };
       speechSynthesis.speak(u);
     });
   }
@@ -64,13 +78,17 @@
       player.onended = player.onpause = () => resolve();
       player.onerror = () => reject(new Error("audio failed: " + path));
       player.src = DATA.audioBase + path;
-      player.playbackRate = speed;
+      player.playbackRate = speed * pace();
       player.play().catch(reject);
     });
   }
 
   // Play a clip, or speak the text when there is no clip or it fails to load.
   async function say(path, text, lang, rate) {
+    if (path && chosen(lang)) {
+      const run = state.run;
+      if (await speak(text, lang, rate) || run !== state.run) return;
+    }
     if (path) {
       try { await playFile(path, rate === SLOW ? SLOW : 1); return; } catch { /* fall through to speech */ }
     }
@@ -186,7 +204,8 @@
 
   function updateSource() {
     const clips = Object.values(DATA.words).filter(Boolean).length;
-    els.source.textContent = clips && !usedFallback ? "Audio: Piper, fi_FI harri voice (CC0)"
+    els.source.textContent = chosen("fi") ? "Finnish voice: " + voiceFor("fi").name
+      : clips && !usedFallback ? "Audio: Piper, fi_FI harri voice (CC0)"
       : clips ? "Audio: Piper, with browser voice for missing clips"
       : "Audio: browser voice (demo). Run build.py --audio for Piper.";
   }
@@ -228,7 +247,17 @@
   });
 
   // Shared with the other tabs (site/js/*.js).
-  Object.assign(globalThis.Lukija, { DATA, store, say, stopAll, SLOW });
+  const applyTheme = () => { const t = store.get("theme", ""); if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; };
+  applyTheme();
+  const prefs = {
+    voice: () => wanted("fi"), setVoice(v) { stopAll(); silent = ""; store.set("voice-fi", v); updateSource(); },
+    speed: pace, setSpeed(v) { store.set("speed", v); },
+    mode: () => state.mode, setMode(v) { state.mode = v; applyPrefs(); },
+    showEn: () => state.showEn, setShowEn(v) { state.showEn = v; applyPrefs(); },
+    theme: () => store.get("theme", ""), setTheme(v) { store.set("theme", v); applyTheme(); },
+  };
+  if ("speechSynthesis" in window) speechSynthesis.addEventListener?.("voiceschanged", updateSource);
+  Object.assign(globalThis.Lukija, { DATA, store, say, stopAll, SLOW, prefs, voicesIn });
   globalThis.Lukija.views = { reader: { show([id]) {
     const i = DATA.paragraphs.findIndex((p) => p.id === id);
     if (i >= 0 && i !== state.idx) { state.idx = i; render(); }
