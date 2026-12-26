@@ -42,6 +42,7 @@
   const wanted = (lang) => lang !== "fi" ? ""
     : store.get("voice-fi", null) ?? voicesIn("fi").find((v) => v.name.startsWith("Microsoft"))?.voiceURI ?? "";
   let silent = "";  // a chosen voice that didn't start, so clips are used until the page reloads
+  let clipSpeed = 1;  // the playing clip's own speed, before the speed bar
   const pace = () => { const s = Number(store.get("speed", 1)); return s >= 0.5 && s <= 1.5 ? s : 1; };
   const voiceFor = (lang) => globalThis.Lukija.pickVoice(voices(), LANG[lang], wanted(lang));
   const chosen = (lang) => !!wanted(lang) && wanted(lang) !== silent && voices().some((v) => v.voiceURI === wanted(lang));
@@ -78,6 +79,7 @@
       player.onended = player.onpause = () => resolve();
       player.onerror = () => reject(new Error("audio failed: " + path));
       player.src = DATA.audioBase + path;
+      clipSpeed = speed;
       player.playbackRate = speed * pace();
       player.play().catch(reject);
     });
@@ -251,7 +253,7 @@
   applyTheme();
   const prefs = {
     voice: () => wanted("fi"), setVoice(v) { stopAll(); silent = ""; store.set("voice-fi", v); updateSource(); },
-    speed: pace, setSpeed(v) { store.set("speed", v); },
+    speed: pace, setSpeed(v) { store.set("speed", v); player.playbackRate = clipSpeed * pace(); },
     mode: () => state.mode, setMode(v) { state.mode = v; applyPrefs(); },
     showEn: () => state.showEn, setShowEn(v) { state.showEn = v; applyPrefs(); },
     theme: () => store.get("theme", ""), setTheme(v) { store.set("theme", v); applyTheme(); },

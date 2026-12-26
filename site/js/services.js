@@ -4,7 +4,7 @@
   const L = globalThis.Lukija;
 
   // el("p", {class: "x", onclick: f}, "text", node). Text is always added as text, never as HTML.
-  L.el = (tag, props = {}, ...kids) => {
+  const el = L.el = (tag, props = {}, ...kids) => {
     const n = document.createElement(tag);
     for (const [k, v] of Object.entries(props)) {
       if (k === "class") n.className = v;
@@ -15,6 +15,25 @@
     n.append(...kids.flat().filter((x) => x != null && x !== false));
     return n;
   };
+
+  // The speech speed bar, on the Home tab and in the Reader. All copies move together.
+  let bars = 0;
+  L.speedBar = () => {
+    const id = "speed-" + ++bars, text = (v) => Number(v).toFixed(2).replace(/0$/, "") + "×";
+    const apply = (v) => {
+      L.prefs.setSpeed(Number(v));
+      document.querySelectorAll(".speed-bar").forEach((b) => {
+        const input = b.querySelector("input");
+        input.value = v; input.setAttribute("aria-valuetext", text(v)); b.querySelector("output").textContent = text(v);
+      });
+    };
+    const now = L.prefs.speed();
+    const input = el("input", { type: "range", id, min: 0.5, max: 1.5, step: 0.05, value: now, "aria-valuetext": text(now), oninput: (e) => apply(e.target.value) });
+    return el("div", { class: "speed-bar" }, el("label", { for: id }, "Speed"), el("span", { class: "muted small-text", "aria-hidden": "true" }, "Slow"), input,
+      el("span", { class: "muted small-text", "aria-hidden": "true" }, "Fast"), el("output", { for: id }, text(now)),
+      el("button", { class: "ghost small", "aria-label": "Reset speed to normal", onclick: () => apply(1) }, "Reset"));
+  };
+  document.querySelector("#reader .controls").append(L.speedBar());
 
   // Voikko is about 4 MB, so it loads on first use.
   let voikko = null;

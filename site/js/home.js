@@ -41,14 +41,12 @@
         : "This browser has one Finnish voice. On a computer, Microsoft Edge adds two more: Harri and Noora.",
       [...voices.map((v) => [v.voiceURI, L.voiceLabel(v)]), ["", "Harri (recorded)"]],
       voices.some((v) => v.voiceURI === saved) ? saved : "", (v) => { L.prefs.setVoice(v); play(); });
-    const speed = choice("Speed", "How fast the voice speaks.", [["0.7", "Slow"], ["0.85", "A little slower"], ["1", "Normal"], ["1.15", "A little faster"]],
-      String(L.prefs.speed()), (v) => L.prefs.setSpeed(Number(v)));
     const play = () => { L.stopAll(); L.say(s.audio.fi, s.fi, "fi"); };
     const word = (w) => el("button", { class: "try-word", lang: "fi", onclick: () => { L.stopAll(); L.say(L.DATA.words[w.toLowerCase()], w.toLowerCase(), "fi", 0.85); } }, w);
     voice.replaceChildren(
       el("div", { class: "try" }, el("div", { class: "try-line", lang: "fi" }, s.fi.split(/(\p{L}+)/u).map((x) => /\p{L}/u.test(x) ? word(x) : x)),
         el("p", { class: "muted" }, s.en), el("div", { class: "row" }, el("button", { class: "primary", onclick: play }, "▶ Play sentence"), el("span", { class: "muted small-text" }, "or press a word"))),
-      el("div", { class: "voice-settings" }, picker, speed));
+      el("div", { class: "voice-settings" }, picker, el("div", { class: "setting" }, L.speedBar())));
   }
 
   const group = (label, title, ...kids) => el("section", { class: "home-part" }, el("span", { class: "label" }, label), el("h2", {}, title), ...kids);
